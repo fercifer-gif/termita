@@ -243,6 +243,10 @@ p{margin:0 0 14px}
 .consent{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;font-size:14px;color:var(--mutd);cursor:pointer}
 .consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--gold)}
 .error{color:#F2A08A;font-size:14.5px;font-weight:600;min-height:20px;margin:10px 0 0}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,16,17,.82);display:flex;align-items:flex-end;justify-content:center;animation:entra .3s ease both}
+.caja-modal{background:var(--dark2);border:1px solid rgba(233,180,76,.35);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.caja-modal h3{font:800 24px/1.1 var(--display);margin:0 0 6px}
+.caja-modal .pasos-lista li{font-size:15.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -411,7 +415,7 @@ const SIT_POR_ID = Object.fromEntries(SITUACIONES.map(s=>[s.id,s]));
 const QUIEN = [['cerca','Mi pareja o mi familia'],['trabajo','Alguien del trabajo'],['amigos','Un amigo o amiga'],['clientes','Un cliente'],['otro','Otra persona']];
 const QUIEN_TU = {cerca:'tu pareja o tu familia', trabajo:'alguien del trabajo', amigos:'un amigo o amiga', clientes:'un cliente', otro:'otra persona'};
 const FREC = [['Casi todos los días',260],['Varias veces por semana',156],['Una vez por semana',52],['Un par de veces al mes',24],['Una vez al mes',12],['Fue una sola vez',1]];
-const SIT = [['15 minutos',.25],['Media hora',.5],['1 hora',1],['2 a 3 horas',2.5],['Medio día',5]];
+const SIT = [['15 minutos o menos',.25],['Media hora',.5],['1 hora',1],['2 a 3 horas',2.5],['Medio día',5]];
 const VUE = [['Casi nada',.1],['Unos 15 minutos',.25],['Media hora',.5],['Una hora',1],['Varias horas',3]];
 const PLATA = [['No',0],['Menos de $10.000',5000],['$10.000 a $30.000',20000],['$30.000 a $80.000',50000],['Más de $80.000',100000]];
 const COBRO = [8000,15000,25000,40000,60000];
@@ -845,7 +849,7 @@ const VISTAS = {
     <h1>¿Qué termita te está <em>comiendo?</em></h1>
     <p class="lead">Cada vez que dices que sí cuando en realidad querías decir que no, pagas un precio: tiempo, energía, plata o tranquilidad. Ese precio no se nota en el momento, pero se va sumando, como una termita que se come la madera por dentro. A eso le llamamos <b>gasto termita</b>.</p>
     <p class="lead">Este test te muestra <b>cuánto te va a costar este año</b> y qué tipo de termita es la tuya, es decir, de qué forma sueles decir que sí.</p>
-    <div class="reloj"><i></i> Unos 6 minutos</div>
+    <div class="reloj"><i></i> Menos de 10 minutos</div>
     <button class="btn oro" onclick="siguiente()">Empezar el test</button>
     <button class="btn fantasma" onclick="noSaber()">Prefiero no saber</button>
     <p class="pie">Es una herramienta de autoconocimiento, no una evaluación clínica. Tus respuestas se calculan en tu celular; solo guardamos tu nombre, tu teléfono y tu resultado si nos das permiso.</p>`,
@@ -896,7 +900,7 @@ const VISTAS = {
       <li>Si no te acuerdas de nada, revisa tu calendario y tus conversaciones de WhatsApp del último mes. Ahí aparecen cosas que no recordabas.</li>
       <li>Si dudas entre dos respuestas, elige la más baja. Es mejor un número que se queda corto que uno inflado.</li>
     </ol>
-    <p class="chico">En la parte de abajo de la pantalla vas a ver una viga de madera. A medida que respondas, se va llenando de túneles según las horas que te cuesta cada sí.</p>
+    <p class="chico">En la parte de abajo de la pantalla vas a ver una casa. A medida que respondas, las termitas la van dañando según las horas que te cuesta cada sí, y si suman muchas, la casa se derrumba.</p>
     <button class="btn oro" onclick="siguiente()">Empezar</button>`,
   hora1: ()=>`
     <div class="eyebrow">Primero, lo que vale tu tiempo</div>
@@ -1268,45 +1272,70 @@ async function compartirLink(){
 
 // ---------- TARJETA PARA HISTORIAS ----------
 async function tarjeta(){
+  // Historia de 1080×1920. Instagram tapa arriba (barra del perfil) y abajo (barra de respuesta):
+  // todo el contenido va entre y=260 y y=1640.
   const {g, r} = S.res, T = r.principal ? TERMITAS[r.principal] : null;
   const conPlata = $('#conPlata') && $('#conPlata').checked;
   const cv = document.createElement('canvas'); cv.width=1080; cv.height=1920; const x = cv.getContext('2d');
   try{ await document.fonts.ready; }catch(e){}
   x.fillStyle='#101A1B'; x.fillRect(0,0,1080,1920);
-  const gr = x.createRadialGradient(540,700,50,540,700,700); gr.addColorStop(0,'rgba(233,180,76,.22)'); gr.addColorStop(1,'rgba(233,180,76,0)'); x.fillStyle=gr; x.fillRect(0,0,1080,1920);
+  const gr = x.createRadialGradient(540,820,60,540,820,760); gr.addColorStop(0,'rgba(233,180,76,.24)'); gr.addColorStop(1,'rgba(233,180,76,0)'); x.fillStyle=gr; x.fillRect(0,0,1080,1920);
   x.textAlign='center';
-  x.fillStyle='#E9B44C'; x.font='700 36px Figtree, sans-serif'; x.fillText('TEST DEL GASTO TERMITA', 540, 170);
-  x.fillStyle='#FBF8F2'; x.font='800 88px "Bricolage Grotesque", Georgia, serif';
-  if(r.sana){ x.fillText('Mi madera', 540, 290); x.fillStyle='#E9B44C'; x.fillText('está sana', 540, 395); }
-  else { x.fillText('Me salió', 540, 290); x.fillStyle='#E9B44C'; x.fillText(T.nombre, 540, 395); }
+  const ajusta = (txt, peso, max, ancho, fam) => { let fz=max; do{ x.font=`${peso} ${fz}px ${fam}`; fz-=2; }while(x.measureText(txt).width>ancho && fz>24); };
+  const display = '"Bricolage Grotesque", Georgia, serif', sans = 'Figtree, sans-serif';
+  x.fillStyle='#E9B44C'; x.font=`700 34px ${sans}`; x.fillText('TEST DEL GASTO TERMITA', 540, 300);
+  x.fillStyle='#FBF8F2'; x.font=`800 76px ${display}`; x.fillText(r.sana ? 'Mi madera' : 'Me salió', 540, 395);
+  x.fillStyle='#E9B44C'; ajusta(r.sana ? 'está sana' : T.nombre, 800, 96, 940, display); x.fillText(r.sana ? 'está sana' : T.nombre, 540, 495);
   const img = new Image(); img.src = svgURL(r.sana ? termitaSVG('saludo',{saludo:true}) : termitaSVG(r.principal));
   await new Promise(res=>{ img.onload=res; img.onerror=res; });
-  x.drawImage(img, 320, 450, 440, 554);
-  let y = 1250;
+  x.drawImage(img, 330, 540, 420, 529);
+  let y = 1120;
   if(!r.sana){
-    x.fillStyle='#9AA6A2'; x.font='italic 400 38px Figtree, sans-serif'; x.fillText(T.cient, 540, 1060);
-    x.fillStyle='#FBF8F2'; x.font='700 40px Figtree, sans-serif'; x.fillText('Mi frase:', 540, 1170);
-    x.fillStyle='#E9B44C'; x.font='800 60px "Bricolage Grotesque", Georgia, serif';
+    x.fillStyle='#9AA6A2'; x.font=`italic 400 36px ${sans}`; x.fillText(T.cient, 540, y); y += 80;
+    x.fillStyle='#FBF8F2'; x.font=`700 38px ${sans}`; x.fillText('Mi frase:', 540, y); y += 70;
+    x.fillStyle='#E9B44C'; x.font=`800 58px ${display}`;
     const palabras = ('“'+textoFrase(r.frase)+'”').split(' '); let linea=''; const lineas=[];
-    palabras.forEach(p=>{ const prueba = linea ? linea+' '+p : p; if(x.measureText(prueba).width>880){ lineas.push(linea); linea=p; } else linea=prueba; }); lineas.push(linea);
-    lineas.forEach(l=>{ x.fillText(l, 540, y); y+=72; });
-    if(g.F.length){ x.fillStyle='#FBF8F2'; x.font='600 40px Figtree, sans-serif';
-      x.fillText(conPlata ? 'Me va a costar '+fmt(g.T)+' este año' : 'Se come '+fmtHa(g.horasAno)+' horas de mi año', 540, y+50); }
+    palabras.forEach(p=>{ const prueba = linea ? linea+' '+p : p; if(x.measureText(prueba).width>900){ lineas.push(linea); linea=p; } else linea=prueba; }); lineas.push(linea);
+    lineas.forEach(l=>{ x.fillText(l, 540, y); y+=68; });
+    if(g.F.length){ x.fillStyle='#FBF8F2'; x.font=`600 40px ${sans}`;
+      x.fillText(conPlata ? 'Me va a costar '+fmt(g.T)+' este año' : 'Se come '+fmtHa(g.horasAno)+' horas de mi año', 540, y+30); y += 60; }
   } else {
-    x.fillStyle='#FBF8F2'; x.font='600 44px Figtree, sans-serif'; x.fillText('Cuando no quiero, lo digo.', 540, 1160);
+    x.fillStyle='#FBF8F2'; x.font=`600 46px ${sans}`; x.fillText('Cuando no quiero, lo digo.', 540, y+40); y += 80;
   }
-  x.fillStyle='#E9B44C'; x.beginPath(); x.roundRect(220,1690,640,100,50); x.fill();
-  x.fillStyle='#101A1B'; let fz=40; do{ x.font='700 '+fz+'px Figtree, sans-serif'; fz-=2; }while(x.measureText('¿Y la tuya? '+CONFIG.linkTest).width>560 && fz>22); x.fillText('¿Y la tuya? '+CONFIG.linkTest, 540, 1754);
-  x.fillStyle='#9AA6A2'; x.font='400 32px Figtree, sans-serif'; x.fillText('@'+CONFIG.igHandle, 540, 1865);
+  const yP = Math.max(y+40, 1490);
+  x.fillStyle='#E9B44C'; x.beginPath(); x.roundRect(160,yP,760,104,52); x.fill();
+  x.fillStyle='#101A1B'; ajusta('¿Y la tuya? '+CONFIG.linkTest, 700, 40, 680, sans); x.fillText('¿Y la tuya? '+CONFIG.linkTest, 540, yP+66);
+  x.fillStyle='#CFC9BD'; x.font=`600 34px ${sans}`; x.fillText('Un test de @'+CONFIG.igHandle, 540, yP+160);
   S.tarjeta = cv; const p = $('#preview'); if(p) p.src = cv.toDataURL('image/png');
+  S.blob = await new Promise(res=>cv.toBlob(res,'image/png'));
 }
+// Al tocar "Compartir en historias": copia el link y muestra los pasos para Instagram
 async function compartir(){
-  vib(); if(!S.tarjeta) await tarjeta();
-  S.tarjeta.toBlob(async b=>{
-    const f = new File([b],'mi-termita.png',{type:'image/png'});
-    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Mi termita'}); enviar('compartir',{}); return; } }catch(e){ return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download='mi-termita.png'; a.click(); enviar('descarga',{});
-  },'image/png');
+  vib(); if(!S.blob) await tarjeta();
+  let copiado = false;
+  try{ await navigator.clipboard.writeText('https://'+CONFIG.linkTest+'/'); copiado = true; }catch(e){}
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modalCompartir';
+  m.innerHTML = `<div class="caja-modal">
+    <div class="eyebrow" style="margin-top:0">Para tus historias</div>
+    <h3>Cómo subir tu resultado a Instagram</h3>
+    <ol class="pasos-lista">
+      <li>Toca <b>Compartir imagen</b> y elige <b>Instagram → Historias</b>. Si solo te aparece “Feed”, toca <b>Más</b> y busca “Historias”, o usa el botón de guardar y súbela desde tu galería.</li>
+      <li>En la historia, agrega el sticker <b>Mención</b> y escribe <b>@${CONFIG.igHandle}</b>, para que Fer vea tu resultado.</li>
+      <li>Agrega el sticker <b>Enlace</b> y pega el link del test${copiado ? ': <b>ya lo copiamos</b>, solo tienes que pegarlo.' : `: <b>${CONFIG.linkTest}</b>`}</li>
+    </ol>
+    <button class="btn oro" onclick="compartirImagen()">Compartir imagen</button>
+    <button class="btn linea" onclick="guardarImagen()">Guardar imagen en mi celular</button>
+    <button class="btn fantasma" onclick="document.getElementById('modalCompartir').remove()">Cerrar</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+async function compartirImagen(){
+  vib(); const f = new File([S.blob],'mi-termita.png',{type:'image/png'});
+  try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f]}); enviar('compartir',{}); return; } }catch(e){ return; }
+  guardarImagen();
+}
+function guardarImagen(){
+  vib(); const a = document.createElement('a'); a.href = URL.createObjectURL(S.blob); a.download='mi-termita.png'; document.body.appendChild(a); a.click(); a.remove(); enviar('descarga',{});
 }
 
 // ---------- DATOS A GOOGLE SHEETS (Apps Script) ----------
