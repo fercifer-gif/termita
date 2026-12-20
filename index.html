@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101A1B">
+<meta name="description" content="Descubre cuánto te cuesta al año decir que sí cuando quieres decir que no, y qué tipo de termita es la tuya. Un test de Jennifer Vergara, psicóloga clínica.">
+<meta property="og:title" content="¿Qué termita te está comiendo?">
+<meta property="og:description" content="Descubre cuánto te cuesta al año decir que sí cuando quieres decir que no. Test de Jennifer Vergara, psicóloga clínica.">
+<meta property="og:type" content="website">
+<title>¿Qué termita te está comiendo? · Jennifer Vergara</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5/700.css">
+<style>
+:root{
+  --ink:#17201F; --dark:#101A1B; --dark2:#18292A; --paper:#FBF8F2; --cream:#F3EDE2;
+  --caramel:#A4650F; --gold:#E9B44C; --line:#CFC9BD; --mut:#646B67; --mutd:#9AA6A2;
+  --display:'Bricolage Grotesque', Georgia, serif; --sans:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--dark);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.5;overflow-x:hidden}
+.app{min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;position:relative}
+.top{position:sticky;top:0;z-index:5;padding:14px 20px 10px;display:flex;align-items:center;gap:12px;background:linear-gradient(var(--dark) 70%,transparent)}
+.marca{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mutd);white-space:nowrap}
+.marca b{color:var(--gold)}
+.prog{flex:1;height:4px;border-radius:4px;background:rgba(251,248,242,.12);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stage{flex:1;padding:8px 20px 190px;position:relative}
+.stage.sinviga{padding-bottom:40px}
+.screen{animation:entra .55s cubic-bezier(.2,.8,.2,1) both}
+.screen.sale{animation:sale .28s ease-in both}
+.screen.q,.screen.q .paso{animation:none}
+.screen.q .paso.nuevo{animation:entra .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sale{to{opacity:0;transform:translateY(-12px)}}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:18px 0 10px}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:0 0 14px}
+h1{font-size:clamp(40px,11vw,58px)}
+h2{font-size:clamp(28px,7.4vw,38px)}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+p{margin:0 0 14px}
+.lead{font-size:18.5px;color:#E7E2D8}
+.chico{font-size:14.5px;color:var(--mutd)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:18px 22px;font:700 18px var(--sans);cursor:pointer;transition:transform .12s ease;margin-top:12px;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.oro{background:var(--gold);color:var(--dark);box-shadow:0 10px 30px -10px rgba(233,180,76,.7)}
+.btn.linea{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+.btn.fantasma{background:transparent;color:var(--mutd);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.ops{display:grid;gap:10px;margin:16px 0 4px}
+.ops.dos{grid-template-columns:1fr 1fr}
+.op{width:100%;text-align:left;border:1.5px solid rgba(251,248,242,.16);background:rgba(251,248,242,.04);color:inherit;border-radius:16px;padding:15px 16px;font:600 16.5px/1.35 var(--sans);cursor:pointer;transition:all .18s ease;display:flex;gap:12px;align-items:center}
+@media (hover:hover){.op:hover{border-color:rgba(233,180,76,.6)}}
+.op.sel{border-color:var(--gold);background:rgba(233,180,76,.14)}
+.op .ic{font-size:22px;flex:none;width:30px;text-align:center}
+.op small{display:block;font-weight:400;font-size:14px;color:var(--mutd);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{border:1.5px solid rgba(251,248,242,.2);background:transparent;color:inherit;border-radius:999px;padding:11px 16px;font:600 15.5px var(--sans);cursor:pointer;transition:all .15s;text-align:left}
+.chip.sel{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.chips.frases .chip{border-radius:14px;width:100%}
+.otro{display:flex;gap:8px;margin-top:10px}
+.otro input{flex:1;min-width:0;border-radius:14px;border:1.5px solid rgba(251,248,242,.25);background:rgba(251,248,242,.06);color:inherit;padding:14px;font:600 17px var(--sans)}
+.otro .btn{width:auto;margin:0;padding:12px 18px}
+/* escena */
+.escena{background:var(--paper);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.escena .ilus{display:block;width:100%;height:auto;background:#F3EDE2}
+.escena .cuerpo{padding:18px 20px 20px}
+.escena .num{font:800 13px var(--display);letter-spacing:.14em;color:var(--caramel);text-transform:uppercase}
+.escena h3{font:800 28px/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 8px}
+.escena .ej{font-size:15px;color:var(--mut);margin-bottom:4px}
+.escena .preg{font-weight:700;margin-top:14px}
+.escena .op{border-color:var(--line);background:#fff;color:var(--ink);justify-content:center;font-weight:700}
+.escena .op.sel{border-color:var(--caramel);background:rgba(164,101,15,.1)}
+.escena .chip{border-color:var(--line);background:#fff;color:var(--ink)}
+.escena .chip.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.paso{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.paso .q{font-weight:700;font-size:16.5px}
+.paso .tip{font-size:13.5px;color:var(--mut);margin-top:2px}
+.mas{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);font:800 26px var(--display);color:var(--gold);pointer-events:none;animation:sube 1.2s ease-out forwards;z-index:9}
+@keyframes sube{from{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}to{opacity:0;transform:translate(-50%,-50px)}}
+/* viga */
+.viga{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none;transition:opacity .5s, transform .5s}
+.viga.off{opacity:0;transform:translateY(40px)}
+.viga .marco{max-width:560px;margin:0 auto;padding:0 20px calc(14px + env(safe-area-inset-bottom))}
+.viga .cont{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mutd);margin-bottom:6px}
+.viga .cont b{font:800 22px var(--display);letter-spacing:0;color:var(--gold);text-transform:none}
+.viga svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.viga::before{content:"";position:absolute;inset:-28px 0 0;background:linear-gradient(transparent,var(--dark) 28px);z-index:-1}
+/* portada */
+.portada-termita{width:min(230px,58vw);display:block;margin:0 0 0 auto;overflow:visible}
+.portada-termita .cuerpo{animation:flota 3.2s ease-in-out infinite;transform-origin:100px 240px}
+.portada-termita .brazo{animation:saluda 1.1s ease-in-out infinite;transform-origin:122px 150px}
+.portada-termita .ant{animation:antena 2.2s ease-in-out infinite;transform-origin:100px 70px}
+.portada-termita .ojos{animation:parpadea 4s infinite;transform-origin:100px 87px}
+@keyframes flota{50%{transform:translateY(-6px)}}
+@keyframes saluda{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(22deg)}}
+@keyframes antena{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes parpadea{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.reloj{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mutd);margin:2px 0 14px}
+.reloj i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;animation:late 1.4s infinite}
+@keyframes late{50%{opacity:.25}}
+.hormiga{display:grid;gap:10px;margin:16px 0}
+.hormiga div{border-radius:18px;padding:16px;background:rgba(251,248,242,.05);border:1px solid rgba(251,248,242,.12);font-size:15.5px}
+.hormiga div.t{border-color:rgba(233,180,76,.5);background:rgba(233,180,76,.08)}
+.hormiga b{display:block;font:800 20px var(--display);margin-bottom:4px}
+.hormiga b span{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mutd);margin-left:8px}
+.clave{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:18px 0;font-size:16.5px;color:#E7E2D8}
+.clave b{color:var(--gold)}
+.pasos-lista{counter-reset:n;list-style:none;padding:0;margin:16px 0}
+.pasos-lista li{counter-increment:n;position:relative;padding:0 0 14px 44px;color:#E7E2D8;font-size:16.5px}
+.pasos-lista li::before{content:counter(n);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:rgba(233,180,76,.15);color:var(--gold);font:800 15px/30px var(--display);text-align:center}
+/* ajá */
+.aha{text-align:center;padding-top:5vh}
+.aha .grande{font:800 clamp(42px,12.5vw,66px)/1 var(--display);letter-spacing:-.03em;margin:6px 0}
+.aha .vs{font:700 13px var(--sans);letter-spacing:.2em;color:var(--mutd);margin:16px 0 10px;text-transform:uppercase}
+.aha .expl{text-align:left;background:var(--dark2);border-radius:18px;padding:18px;margin-top:22px;font-size:16px;color:#E7E2D8}
+.aha .expl b{color:var(--gold)}
+.analiza{text-align:center;padding-top:16vh}
+.lupa{width:120px;margin:0 auto 18px;animation:busca 1.4s ease-in-out infinite}
+@keyframes busca{0%,100%{transform:translateX(-18px) rotate(-8deg)}50%{transform:translateX(18px) rotate(8deg)}}
+/* informe */
+.tarot{text-align:center;padding:10px 6px 4px}
+.tarot .frase{font:800 clamp(30px,8.6vw,42px)/1.08 var(--display);letter-spacing:-.02em;margin:10px 0 10px;animation:aparece 1.2s ease both .2s}
+.tarot .frase::before{content:"“";color:var(--gold)}.tarot .frase::after{content:"”";color:var(--gold)}
+@keyframes aparece{from{opacity:0;filter:blur(8px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
+.sep{height:1px;background:rgba(251,248,242,.12);margin:26px 0}
+.cifra{font:800 clamp(42px,12.5vw,64px)/1 var(--display);letter-spacing:-.03em;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums;text-align:center}
+.sub-cifra{color:var(--mutd);font-size:15px;text-align:center}
+.termi{width:min(240px,62vw);margin:6px auto -8px;display:block;animation:pop .8s cubic-bezier(.2,1.4,.3,1) both .2s}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+.ficha{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 20px;margin-top:14px}
+.ficha .nombre{font:800 34px/1 var(--display);letter-spacing:-.02em}
+.ficha .cient{font-style:italic;color:var(--mut);font-size:15px;margin:4px 0 12px}
+.ficha .brote{display:inline-block;font-size:13px;font-weight:700;background:rgba(164,101,15,.1);color:var(--caramel);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.ficha .nat{font-size:14.5px;color:var(--mut);border-left:3px solid var(--gold);padding-left:12px;margin:12px 0 4px}
+.mezcla{margin-top:16px}
+.mezcla .f{display:grid;grid-template-columns:132px 1fr 40px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.mezcla .f .b{height:10px;border-radius:6px;background:var(--cream);overflow:hidden}
+.mezcla .f .b i{display:block;height:100%;background:var(--line);border-radius:6px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .4s}
+.mezcla .f.gana .b i{background:var(--caramel)}
+.mezcla .f.gana{font-weight:700}
+.mezcla .f span:last-child{text-align:right;color:var(--mut)}
+.bloque{margin-top:26px}
+.bloque h3{font:800 25px/1.1 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.bloque > p{color:#DCD6CB;font-size:16px}
+.cadena{position:relative;margin:16px 0 8px;padding-left:4px}
+.eslabon{display:grid;grid-template-columns:30px 1fr;gap:12px;padding-bottom:14px;position:relative}
+.eslabon::after{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:rgba(233,180,76,.35)}
+.eslabon:last-child::after{display:none}
+.eslabon .n{width:30px;height:30px;border-radius:50%;background:var(--dark2);border:1.5px solid var(--gold);color:var(--gold);font:800 14px/27px var(--display);text-align:center}
+.eslabon .et{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mutd);font-weight:700}
+.eslabon .tx{font-size:16px;color:var(--paper)}
+.eslabon.costo .n{background:var(--gold);color:var(--dark)}
+.vuelta{display:flex;gap:10px;align-items:center;background:rgba(233,180,76,.08);border:1px dashed rgba(233,180,76,.45);border-radius:14px;padding:12px 14px;font-size:14.5px;color:#E7E2D8}
+.lectura{display:grid;gap:10px;margin-top:14px}
+.lectura > div{background:var(--dark2);border-radius:16px;padding:14px 16px}
+.lectura .et{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px}
+.lectura .tx{font-size:15.5px;color:#E7E2D8}
+.lectura .tx b{color:var(--paper)}
+.nivel{margin:6px 0}
+.nivel .barra{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.nivel .barra i{height:10px;border-radius:3px;background:rgba(251,248,242,.15)}
+.nivel .barra i.on{background:var(--caramel)}
+.nivel .barra i.on.top{background:var(--gold)}
+.nivel .etq{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;line-height:1.3;color:var(--mutd);margin-top:5px}
+.noes{background:var(--dark2);border-radius:18px;padding:18px;margin-top:16px;font-size:15px;color:#DCD6CB}
+.noes b{color:var(--gold)}
+.cta{margin-top:26px;background:linear-gradient(160deg,#1F3132,#142223);border:1px solid rgba(233,180,76,.35);border-radius:24px;padding:22px 20px}
+.cta h3{font:800 26px/1.05 var(--display);margin:0 0 8px}
+.cta .bloq{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15.5px;color:#E7E2D8}
+.planb{font-size:14px;color:var(--mutd);text-align:center;margin-top:12px}
+.planb b{color:var(--paper)}
+.compartir{margin-top:22px;text-align:center}
+.toggle{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mutd);cursor:pointer;margin-bottom:6px}
+.toggle input{width:20px;height:20px;accent-color:var(--gold)}
+.preview{margin:12px auto;width:min(220px,58vw);border-radius:16px;box-shadow:0 20px 40px -20px #000;display:block}
+.pie{font-size:12.5px;color:var(--mutd);margin-top:26px;text-align:center;line-height:1.5}
+.dev{margin-top:28px;font-size:12px;color:var(--mutd);border:1px dashed rgba(251,248,242,.2);border-radius:12px;padding:12px;text-align:left}
+.dev pre{white-space:pre-wrap;font-size:11.5px}
+/* v3: listas, especies, razones */
+.checks{display:grid;gap:8px;margin:14px 0 4px}
+.check{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;font:600 16px/1.3 var(--sans);cursor:pointer;transition:all .15s}
+.check b{display:block;font-weight:700}
+.check small{display:block;font-weight:400;font-size:13.5px;color:var(--mut);margin-top:3px}
+.check .caja{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;background:#fff}
+.check.sel{border-color:var(--caramel);background:rgba(164,101,15,.08)}
+.check.sel .caja{background:var(--caramel);border-color:var(--caramel)}
+.check.sel .caja::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pista{font-size:14px;color:var(--caramel);font-weight:600;margin:12px 0 0}
+.aviso{font-size:13px;color:var(--mut);background:var(--cream);border-radius:12px;padding:10px 12px;margin:10px 0 0}
+.tres{display:grid;gap:10px;margin:16px 0}
+.tres div{border-radius:18px;padding:15px 16px 15px 54px;background:rgba(251,248,242,.05);border:1px solid rgba(251,248,242,.12);font-size:15.5px;color:#DCD6CB;position:relative}
+.tres div.t{border-color:rgba(233,180,76,.5);background:rgba(233,180,76,.08)}
+.tres .ic{position:absolute;left:16px;top:14px;font-size:24px}
+.tres b{display:block;font:800 20px var(--display);color:var(--paper);margin-bottom:2px}
+.galeria{display:grid;gap:8px;margin:16px 0}
+.galeria .g{display:flex;gap:12px;align-items:center;background:rgba(251,248,242,.05);border:1px solid rgba(251,248,242,.12);border-radius:16px;padding:8px 14px 8px 8px;font-size:14px;color:var(--mutd)}
+.galeria img{width:52px;height:auto;flex:none}
+.galeria b{display:block;color:var(--paper);font:800 17px var(--display)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.ficha .real{display:inline-block;font-size:12.5px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 11px;margin:0 6px 12px 0;letter-spacing:.02em}
+.especie{margin:14px 0 6px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.especie .et{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+.especie p{margin:2px 0 0;font-size:15px;color:#3A403E}
+.peligro{display:flex;gap:5px;align-items:center;margin-top:5px}
+.peligro i{width:24px;height:9px;border-radius:5px;background:var(--cream)}
+.peligro i.on{background:var(--caramel)}
+.peligro b{margin-left:8px;font-size:14.5px}
+.especie small{display:block;font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.parecido{background:var(--cream);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.parecido b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);margin-bottom:3px}
+.razones{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.razones li{background:var(--dark2);border-radius:14px;padding:12px 14px 12px 40px;position:relative;font-size:15.5px;color:#E7E2D8}
+.razones li::before{content:"✓";position:absolute;left:15px;top:11px;color:var(--gold);font-weight:800}
+.razones b{color:var(--gold)}
+.aha .expl + .expl{margin-top:10px}
+.tarot .frase.sana::before,.tarot .frase.sana::after{content:none}
+.atras{border:1.5px solid rgba(251,248,242,.22);background:rgba(251,248,242,.06);color:var(--paper);border-radius:999px;padding:7px 14px;font:600 14px var(--sans);cursor:pointer;white-space:nowrap}
+.atras:active{transform:scale(.96)}
+.partes{display:grid;gap:10px;margin:14px 0 0}
+.partes div{border-radius:18px;padding:15px 16px;background:rgba(251,248,242,.05);border:1px solid rgba(251,248,242,.12);font-size:15.5px;color:#DCD6CB}
+.partes b{display:block;font:800 19px var(--display);color:var(--gold);margin-bottom:4px}
+.galeria em{display:block;font-style:normal;color:#DCD6CB;font-size:13.5px;margin-top:3px}
+.ficha .et{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+.hormiga div{line-height:1.55}
+.viga .cont em{font-style:normal;color:var(--paper);font-weight:700;letter-spacing:.06em}
+.viga svg{max-height:104px;width:auto;margin:0 auto}
+.viga .cont{font-size:11px;letter-spacing:.1em;white-space:nowrap;gap:8px}
+.viga .cont b{font-size:19px}
+.viga svg.tiembla{animation:tiembla .55s ease}
+@keyframes tiembla{20%{transform:translateX(-3px) rotate(-.4deg)}40%{transform:translateX(3px) rotate(.4deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.tmini{animation:mini 1.6s ease-in-out infinite}
+@keyframes mini{50%{opacity:.75}}
+.polvo{animation:polvo 2.4s ease-in-out infinite}
+@keyframes polvo{50%{transform:translateY(-4px);opacity:.7}}
+.campo{display:block;margin:14px 0 0}
+.campo span{display:block;font-size:14px;font-weight:700;color:#E7E2D8;margin-bottom:6px}
+.campo input{width:100%;border-radius:14px;border:1.5px solid rgba(251,248,242,.25);background:rgba(251,248,242,.06);color:inherit;padding:15px 14px;font:600 17px var(--sans)}
+.campo input:focus{outline:none;border-color:var(--gold)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;font-size:14px;color:var(--mutd);cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--gold)}
+.error{color:#F2A08A;font-size:14.5px;font-weight:600;min-height:20px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top"><button class="atras" id="atras" onclick="atras()" aria-label="Volver a la pantalla anterior">← Atrás</button><div class="prog"><i id="prog"></i></div><span class="marca"><b>●</b> Fer</span></div>
+  <main class="stage" id="stage"></main>
+</div>
+<div class="viga off" id="viga">
+  <div class="marco">
+    <div class="cont"><span>Tu casa: <em id="estado">intacta</em></span><span><b id="horas">0</b> h al año</span></div>
+    <svg viewBox="0 0 360 132" id="vigaSvg" aria-hidden="true"></svg>
+  </div>
+</div>
+<script>
+/* ============================================================
+   ¿Qué termita te está comiendo? · borrador interactivo v3.1
+   Lead magnet de Jennifer Vergara (@fer_psicologa)
+   ============================================================ */
+const CONFIG = {
+  igHandle: 'fer_psicologa',
+  refName: 'termita',
+  palabraClave: 'TERMITA',
+  // Chile: 42 horas a la semana (Ley 21.561, desde abril 2026) ≈ 180 horas al mes.
+  // PENDIENTE: versiones por país (Argentina, México, Colombia, EE. UU.) con su moneda y su jornada.
+  divisorMensual: 180,
+  moneda: 'CLP',
+  sheetEndpoint: 'https://script.google.com/macros/s/AKfycbw_pwcafsb2D7ATpjF3BeB7znsvghtTQt9XHC5mVXNEYNpArKvsBeNnlZQyz3oPmBUxag/exec',
+  dev: false,   // true muestra el bloque "Ver el cálculo" al final del resultado
+  linkTest: 'fercifer-gif.github.io/termita'
+};
+
+// Lógica del test v3: se copia tal cual al HTML
+const TERMITAS_ID = ['sub','bell','muebles','formosa','gigante'];
+const ORDEN_FIJO = ['bell','muebles','gigante','sub','formosa'];
+// Cada opción da 2 puntos a su termita y 1 a otra, rotando para que todas reciban lo mismo
+const SEC_ROT = k => Object.fromEntries(TERMITAS_ID.map((t,i)=>[t, TERMITAS_ID[(i+k)%5]]));
+// Nivel de plaga según horas por semana (promedio del año)
+const NIVELES = [{id:'chica',min:0},{id:'activa',min:3},{id:'comprometida',min:8},{id:'tomada',min:16}];
+const MAX_FILAS = 5;
+const clamp = x => Math.max(0, Math.min(1, x));
+
+// S.marcas = {p1:true, h3:true, ...}; S.filas = {p1:{frec, quien, sit, vue, plata, frase}}; S.elegidas = [ids] si marcó más de 5
+function filasUsadas(S){
+  const m = Object.keys(S.marcas).filter(k=>S.marcas[k]);
+  return m.length > MAX_FILAS ? (S.elegidas||[]) : m;
+}
+const horasFila = f => (f.frec||0)*((f.sit||0)+(f.vue||0));
+function calcularGasto(S){
+  // set: 'uno' si es un no a uno mismo (ids que empiezan con h), 'otro' si es a una persona o a un compromiso
+  const F = filasUsadas(S).map(id=>({id, set: id[0]==='h' ? 'uno' : 'otro', ...(S.filas[id]||{})})).filter(f=>f.frec);
+  const horasAno = F.reduce((a,f)=>a+horasFila(f),0);
+  const Hw = horasAno/52;
+  const C = horasAno*S.V;
+  const D = F.reduce((a,f)=>a+f.frec*(f.plata||0),0);
+  const T = Math.round((C+D)/1000)*1000;
+  const nivel = [...NIVELES].reverse().find(n=>Hw>=n.min);
+  return {F, horasAno, Hw, C, D, T, nivel};
+}
+
+// Señal de los datos: un ítem extra para la termita con la señal más fuerte (si llega a 0,5)
+function señalDatos(S){
+  const {F, horasAno, Hw, D, T} = calcularGasto(S);
+  const nMarcas = Object.values(S.marcas).filter(Boolean).length;
+  const s = {sub:0, bell:0, muebles:0, formosa:0, gigante:0}, v = {};
+  if(horasAno > 0){
+    const vue = F.reduce((a,f)=>a+f.frec*(f.vue||0),0);
+    v.sub = vue/horasAno;                                   // parte de las horas que fue darle vueltas
+    s.sub = clamp((v.sub-0.3)/0.35);
+    const conOtros = F.filter(f=>f.quien);
+    const hOtros = conOtros.reduce((a,f)=>a+horasFila(f),0);
+    v.muebles = hOtros ? conOtros.filter(f=>f.quien==='cerca').reduce((a,f)=>a+horasFila(f),0)/hOtros : 0;
+    s.muebles = v.muebles >= 0.6 ? 0.5+0.5*v.muebles : 0;   // la mayor parte de las horas con otros fue con la pareja o la familia
+    v.gigante = T ? D/T : 0;
+    s.gigante = T ? clamp(3*v.gigante + (S.marcas.p4 ? 0.3 : 0)) : 0;
+  }
+  if(S.marcas.p6){                                          // se calló algo que le molestó
+    const f = S.filas.p6 || {};
+    v.bell = f.frec ? f.frec*(f.vue||0)/52 : 0;
+    s.bell = 0.5 + 0.5*clamp(v.bell/1.5);
+  }
+  v.formosa = nMarcas;
+  if(nMarcas >= 8) s.formosa = clamp(0.5 + 0.1*(nMarcas-8) + 0.25*clamp(Hw/15));   // dice que sí en muchos frentes a la vez
+  const rk = Object.keys(s).sort((a,b)=>s[b]-s[a] || ORDEN_FIJO.indexOf(a)-ORDEN_FIJO.indexOf(b));
+  return {id: s[rk[0]]>=0.5 ? rk[0] : null, sec: s[rk[1]]>=0.5 ? rk[1] : null, s, v};
+}
+
+// S.arq = {q1..q8: 'sub'|'bell'|'muebles'|'formosa'|'gigante'|'no'}
+function resultadoTermita(S){
+  const suma={}, enPreguntas={}, enFrases={};
+  TERMITAS_ID.forEach(p=>{suma[p]=0; enPreguntas[p]=0; enFrases[p]=0;});
+  let maxPos = 0, noCount = 0;
+  const dar = (id, sec, w=1) => { maxPos += 3*w; if(!id || id==='no') return; suma[id]+=2*w; if(sec) suma[sec]+=w; };
+  // 1. Las ocho preguntas. "Digo que no" suma al máximo pero no da puntos a ninguna termita.
+  Object.entries(S.arq).forEach(([q,id])=>{
+    if(id==='no'){ noCount++; dar(null, null, q==='q2' ? 1.2 : 1); return; }
+    enPreguntas[id]++;
+    dar(id, SEC_ROT((+q.slice(1)-1)%4+1)[id], q==='q2' ? 1.2 : 1);   // q2 es la que mejor distingue: pesa un poco más
+  });
+  // 2. La frase de cada situación: pesa más mientras más horas al año cuesta (entre 0,6 y 1,2 de una pregunta)
+  const {F, Hw} = calcularGasto(S);
+  const hMax = Math.max(...F.map(horasFila), 0.01);
+  F.forEach((f,i)=>{ if(!f.frase) return; enFrases[f.frase]++; dar(f.frase, SEC_ROT(i%4+1)[f.frase], 0.6+0.6*horasFila(f)/hMax); });
+  // 3. Lo que dicen los datos
+  const d = señalDatos(S); if(d.id) dar(d.id, d.sec);
+  const pct = Object.fromEntries(TERMITAS_ID.map(p=>[p, maxPos ? suma[p]/maxPos*100 : 0]));
+  const total = TERMITAS_ID.reduce((a,p)=>a+suma[p],0);
+  const orden = [...TERMITAS_ID].sort((a,b)=>pct[b]-pct[a] || ORDEN_FIJO.indexOf(a)-ORDEN_FIJO.indexOf(b));
+  let uno = orden[0], dos = orden[1], empate = false;
+  if(total && pct[uno]-pct[dos] < 1){
+    empate = true;
+    const empatados = orden.filter(p=>pct[uno]-pct[p] < 1);
+    const elegido = S.arq.q2;                               // desempate: qué pasa con lo que te tragaste
+    uno = empatados.includes(elegido) ? elegido
+        : empatados.sort((a,b)=>enPreguntas[b]-enPreguntas[a] || ORDEN_FIJO.indexOf(a)-ORDEN_FIJO.indexOf(b))[0];
+    dos = orden.find(p=>p!==uno);
+  }
+  if(!total) uno = null;
+  // Madera sana: dice que no en la mayoría de las preguntas y casi no tiene horas comidas
+  const sana = !total || (noCount >= 5 && Hw < 4);
+  // Frase tipo tarot: la más repetida; si empatan, la de su termita principal
+  const cuenta = {};
+  F.forEach(f=>{ if(f.frase){ const k = f.set+':'+f.frase; cuenta[k]=(cuenta[k]||0)+1; } });
+  const claves = Object.keys(cuenta).sort((a,b)=> cuenta[b]-cuenta[a] || (b.endsWith(':'+uno))-(a.endsWith(':'+uno)));
+  const frase = claves[0] || (uno ? 'otro:'+uno : null);
+  return {principal:uno, secundario: uno && pct[uno]-pct[dos] < 15 && pct[dos] > 0 ? dos : null, mezcla:pct, empate, sana, noCount,
+          frase, vecesFrase: cuenta[frase]||0, nFrases: F.filter(f=>f.frase).length, enPreguntas, enFrases, datos:d};
+}
+if(typeof module!=='undefined') module.exports = {calcularGasto, señalDatos, resultadoTermita, TERMITAS_ID, NIVELES, MAX_FILAS};
+
+
+// ---------- CONTENIDO v3.1 · textos reescritos para que cada pantalla se entienda sola ----------
+// Los tres tipos de no (de la guía “Escribe tu primer no” de Jennifer)
+const TIPOS = {
+  persona:{nombre:'Cuando alguien te pide algo', ic:'🙋',
+    titulo:'¿A cuáles de estas cosas dijiste que sí en el último mes, aunque no querías?',
+    sub:'Marca todas las que te pasaron, aunque hayan sido cosas chicas.'},
+  compromiso:{nombre:'Cuando aceptas un compromiso', ic:'📋',
+    titulo:'¿Cuáles de estos compromisos aceptaste en el último mes, aunque no tenías tiempo o energía?',
+    sub:'Marca todos los que te pasaron, aunque hayan sido chicos.'},
+  uno:{nombre:'Cuando te dices que sí a ti', ic:'🌙',
+    titulo:'¿Cuáles de estas cosas hiciste en el último mes, aunque habías decidido no hacerlas?',
+    sub:'Son cosas que nadie te pidió y que después lamentaste. Marca todas las que te pasaron.'}
+};
+// plata: se pregunta si hubo dinero; gratis y callar: señales para el algoritmo
+const SITUACIONES = [
+  {id:'p1', tipo:'persona', t:'Hiciste un favor que no querías hacer', ej:'Llevar o buscar a alguien, prestar algo, cubrir el turno de un compañero.', plata:true, frase:'¿Qué te dijiste por dentro para aceptar?'},
+  {id:'p2', tipo:'persona', t:'Fuiste a algo sin tener ganas de ir', ej:'Un cumpleaños, un asado, una junta o una reunión a la que preferías no ir.', plata:true, frase:'¿Qué te dijiste por dentro para ir?'},
+  {id:'p3', tipo:'persona', t:'Contestaste mensajes de trabajo fuera de tu horario', ej:'De noche, el fin de semana o en tus vacaciones, porque te escribieron.', frase:'¿Qué te dijiste por dentro para contestar?'},
+  {id:'p4', tipo:'persona', t:'Trabajaste gratis o hiciste un descuento que nadie te pidió', ej:'Una revisión extra, una asesoría “rapidita”, un precio de amigo.', plata:true, gratis:true, frase:'¿Qué te dijiste por dentro para no cobrarlo?'},
+  {id:'p5', tipo:'persona', t:'Aceptaste un cambio de planes para no discutir', ej:'Otra fecha, otro lugar o una decisión que no era la que tú querías.', frase:'¿Qué te dijiste por dentro para no discutir?'},
+  {id:'p6', tipo:'persona', t:'Te molestó algo y no lo dijiste', ej:'Una molestia, una corrección o un “no puedo” que te guardaste.', callar:true, frase:'¿Qué te dijiste por dentro para no decirlo?'},
+  {id:'c1', tipo:'compromiso', t:'Aceptaste una tarea o un proyecto extra sin tener tiempo', ej:'En el trabajo, en el colegio de tus hijos o en algún grupo.', frase:'¿Qué te dijiste por dentro para aceptarlo?'},
+  {id:'c2', tipo:'compromiso', t:'Quedaste a cargo de organizar algo para otros', ej:'Un cumpleaños, un regalo entre varios, el amigo secreto.', plata:true, frase:'¿Qué te dijiste por dentro para hacerte cargo?'},
+  {id:'c3', tipo:'compromiso', t:'Quedaste a cargo de un grupo o de una responsabilidad', ej:'Un comité, una directiva, el chat de apoderados.', frase:'¿Qué te dijiste por dentro para aceptarlo?'},
+  {id:'c4', tipo:'compromiso', t:'Aceptaste un plazo sabiendo que no ibas a llegar', ej:'Una entrega, un “para mañana”, una fecha que no pusiste tú.', frase:'¿Qué te dijiste por dentro para aceptarlo?'},
+  {id:'c5', tipo:'compromiso', t:'Seguiste con algo que ya no quieres hacer', ej:'Unas clases, una reunión semanal o un rol que nadie más quiere tomar.', plata:true, frase:'¿Qué te dices por dentro para seguir?'},
+  {id:'h1', tipo:'uno', momento:'te dan ganas de seguir mirando el teléfono', t:'Te quedaste en el teléfono más de lo que querías', ej:'Videos, redes, “veo una cosa y lo dejo”.', frase:'¿Qué te dijiste por dentro para seguir?'},
+  {id:'h2', tipo:'uno', momento:'te dan ganas de seguir trabajando un poco más', t:'Seguiste trabajando cuando ya habías decidido parar', ej:'Un correo más, “termino esto y cierro”.', frase:'¿Qué te dijiste por dentro para seguir?'},
+  {id:'h3', tipo:'uno', momento:'te dan ganas de dejarlo para después', t:'Dejaste para después algo importante para ti', ej:'Un trámite, una conversación pendiente, un proyecto propio.', frase:'¿Qué te dijiste por dentro para dejarlo para después?'},
+  {id:'h4', tipo:'uno', momento:'te dan ganas de no acostarte todavía', t:'Te acostaste más tarde de lo que querías', ej:'“Un capítulo más”, “me acuesto en cinco minutos”.', frase:'¿Qué te dijiste por dentro para no acostarte?'},
+  {id:'h5', tipo:'uno', momento:'te dan ganas de dejarlo para el lunes', t:'Volviste a decir “parto el lunes”', ej:'Con el ejercicio, con ordenar algo o con un cambio que querías hacer.', frase:'¿Qué te dijiste por dentro esa vez?'},
+  {id:'h6', tipo:'uno', momento:'te dan ganas de revisar cosas del trabajo', t:'Revisaste cosas del trabajo en tu tiempo libre', ej:'El correo o el chat del equipo, aunque nadie te había escrito.', frase:'¿Qué te dijiste por dentro para revisarlo?'}
+];
+const SIT_POR_ID = Object.fromEntries(SITUACIONES.map(s=>[s.id,s]));
+const QUIEN = [['cerca','Mi pareja o mi familia'],['trabajo','Alguien del trabajo'],['amigos','Un amigo o amiga'],['clientes','Un cliente'],['otro','Otra persona']];
+const QUIEN_TU = {cerca:'tu pareja o tu familia', trabajo:'alguien del trabajo', amigos:'un amigo o amiga', clientes:'un cliente', otro:'otra persona'};
+const FREC = [['Casi todos los días',260],['Varias veces por semana',156],['Una vez por semana',52],['Un par de veces al mes',24],['Una vez al mes',12],['Fue una sola vez',1]];
+const SIT = [['15 minutos',.25],['Media hora',.5],['1 hora',1],['2 a 3 horas',2.5],['Medio día',5]];
+const VUE = [['Casi nada',.1],['Unos 15 minutos',.25],['Media hora',.5],['Una hora',1],['Varias horas',3]];
+const PLATA = [['No',0],['Menos de $10.000',5000],['$10.000 a $30.000',20000],['$30.000 a $80.000',50000],['Más de $80.000',100000]];
+const COBRO = [8000,15000,25000,40000,60000];
+const MENSUAL = [500000,800000,1200000,1800000,2500000,3500000];
+const RUTAS = [
+  ['indep','Trabajo de forma independiente','Cobro por hora, por sesión o por proyecto','🧾'],
+  ['sueldo','Tengo un sueldo','Me pagan a fin de mes','🏢'],
+  ['productos','Vendo productos','Tienda, emprendimiento o ventas por redes','🛍️'],
+  ['empresa','Tengo una empresa','Con o sin equipo a cargo','🏗️'],
+  ['nada','Hoy no tengo ingresos propios','Usa lo que ganabas o lo que te pagarían','🌱']
+];
+// Lo que la persona se dijo por dentro para aceptar. Cada frase da puntos a su termita.
+const FRASES = { // cuando alguien te pide algo o aceptas un compromiso
+  sub:'¿Y si se molesta? No quiero quedar mal.',
+  bell:'Mejor no hago problema.',
+  muebles:'Es mi gente. No les puedo fallar.',
+  formosa:'Si no lo hago yo, nadie lo va a hacer.',
+  gigante:'No es para tanto. No me cuesta nada.'
+};
+const FRASES_UNO = { // cuando te dices que sí a ti: las mismas trampas, dichas hacia adentro (guía, paso 4)
+  sub:'Parto el lunes.',
+  bell:'Me lo merezco, después del día que tuve.',
+  muebles:'¿Y si alguien me necesita?',
+  formosa:'Cinco minutos y lo dejo.',
+  gigante:'No es para tanto, es un rato.'
+};
+const textoFrase = clave => { if(!clave) return ''; const [set,t] = clave.split(':'); return (set==='uno' ? FRASES_UNO : FRASES)[t]; };
+const CUERPO = [['estomago','El estómago','en el estómago'],['mandibula','La mandíbula','en la mandíbula'],['pecho','El pecho','en el pecho'],['hombros','Los hombros','en los hombros'],['garganta','La garganta','en la garganta'],['nada','No noto nada','']];
+// Cuánto se demora en decir que sí (o en ceder, si es un hábito)
+const DEMORA = [['instante','Al instante','Digo que sí sin alcanzar a pensarlo'],['segundos','Unos segundos','Dudo un momento y acepto'],['rato','Un rato','Le doy vueltas, pero termino aceptando'],['dias','Varios días','Busco cómo decir que no y al final acepto']];
+const DEMORA_UNO = [['instante','Al instante','Ni me doy cuenta de que lo decidí'],['segundos','Unos segundos','Dudo un momento y lo hago igual'],['rato','Un rato','Me resisto un poco, pero termino cediendo'],['dias','Varios días','Lo voy postergando hasta que cedo']];
+
+// Ocho preguntas para saber qué termita es. Cada una tiene una respuesta por termita y una para quien sí dice que no.
+// q2 es la de desempate.
+const PREGUNTAS = [
+  {id:'q1', t:'Alguien te pide un favor que no tienes ganas de hacer. ¿Qué es lo más probable que hagas?', o:{
+    sub:'Le digo “déjame ver” y paso días pensando cómo decirle que no.',
+    bell:'Acepto, y más tarde ando de mal genio sin saber bien por qué.',
+    muebles:'Depende de quién me lo pida: si es alguien cercano, acepto sí o sí.',
+    formosa:'Le digo que sí antes de que termine de pedírmelo.',
+    gigante:'Lo hago, y si hace falta pongo plata de mi bolsillo.',
+    no:'Le digo que no puedo y sigo con lo mío.'}},
+  {id:'q2', t:'¿Qué pasa después con lo que te tragaste por no poder decir que no?', o:{
+    sub:'Le doy vueltas y vueltas, aunque no se lo cuente a nadie.',
+    bell:'Se me acumula, y un día sale todo junto con alguien que no tiene la culpa.',
+    muebles:'Lo dejo pasar, pero vuelve a pasar con las mismas personas.',
+    formosa:'No alcanzo a pensarlo: ya estoy en lo siguiente.',
+    gigante:'Lo termino pagando con plata o con trabajo que no cobro.',
+    no:'Casi nunca me trago cosas: lo digo en el momento.'}},
+  {id:'q3', t:'Cuando dices que sí muchas veces sin querer, ¿dónde se te nota más el cansancio?', o:{
+    sub:'En la cabeza y en el sueño: me cuesta desconectarme.',
+    bell:'En el ánimo: salto por cosas chicas.',
+    muebles:'En la casa: se repiten las mismas discusiones.',
+    formosa:'En el cuerpo: el día no me alcanza para todo.',
+    gigante:'En la plata: trabajo mucho y me queda poco.',
+    no:'No noto un cansancio especial.'}},
+  {id:'q4', t:'¿A quién te cuesta más decirle que no?', o:{
+    sub:'A alguien que podría pensar mal de mí.',
+    bell:'A alguien con quien ya vengo aguantando cosas.',
+    muebles:'A mi pareja o a mi familia.',
+    formosa:'A cualquiera que me pida algo, la verdad.',
+    gigante:'A un cliente, o a quien me pide un descuento.',
+    no:'A nadie en particular: si no puedo, lo digo.'}},
+  {id:'q5', t:'Cuando alguien te dice que no a ti, ¿qué es lo primero que sientes?', o:{
+    sub:'Me quedo pensando si hice algo mal.',
+    bell:'Me molesta, aunque no lo demuestre.',
+    muebles:'Me duele, sobre todo si es alguien cercano.',
+    formosa:'Admiración: yo no podría decirlo.',
+    gigante:'Pienso que esa persona sí sabe cuánto vale su tiempo.',
+    no:'Nada especial: está en su derecho.'}},
+  {id:'q6', t:'Termina la semana y miras hacia atrás. ¿Qué es lo que más se repite?', o:{
+    sub:'Conversaciones que sigo repasando en la cabeza.',
+    bell:'Cosas que me molestaron y no dije.',
+    muebles:'Favores a mi familia o a mi pareja que no quería hacer.',
+    formosa:'Una lista larga de cosas que hice por otros.',
+    gigante:'Trabajo que hice y no cobré, o plata que puse yo.',
+    no:'Una semana normal, con cosas que elegí hacer.'}},
+  {id:'q7', t:'Te prometiste acostarte temprano. Son las once y media de la noche. ¿Qué estás haciendo?', o:{
+    sub:'Estoy en la cama, pero repasando el día en la cabeza.',
+    bell:'Sigo en el teléfono: es el único rato del día que es mío.',
+    muebles:'Estoy contestando mensajes de mi familia o de un grupo.',
+    formosa:'Me acordé de algo pendiente y me puse a hacerlo.',
+    gigante:'Sigo un rato más: total, dormir un poco menos no me cuesta nada.',
+    no:'Ya apagué todo y me fui a dormir.'}},
+  {id:'q8', t:'Si pudieras recuperar una sola cosa de las que pierdes por decir que sí, ¿cuál sería?', o:{
+    sub:'Mi tranquilidad: dormir sin repasar conversaciones.',
+    bell:'Mi paciencia: dejar de explotar con la gente que quiero.',
+    muebles:'Mis relaciones: estar con los míos sin sentir que les debo algo.',
+    formosa:'Mi tiempo: tener una tarde que sea solo mía.',
+    gigante:'Mi plata: cobrar lo que corresponde, sin sentir culpa.',
+    no:'No siento que pierda algo importante.'}}
+];
+const NIVEL_TXT = {chica:'Colonia chica', activa:'Colonia activa', comprometida:'Estructura comprometida', tomada:'Casa tomada'};
+const NIVEL_RANGO = {chica:'menos de 3 h por semana', activa:'3 a 8 h', comprometida:'8 a 16 h', tomada:'más de 16 h'};
+// Datos de cada especie: fuentes en el informe “Gasto termita y decir que no” y en la conversación.
+const TERMITAS = {
+  sub:{nombre:'La Subterránea', rasgo:'la Subterránea', etiqueta:'Subterránea', cient:'Reticulitermes flavipes',
+    gancho:'Se come la casa por dentro, sin que se note.',
+    enPersona:'Dice que sí y después se queda horas pensando en eso.',
+    peligro:4, peligroTxt:'Alta',
+    donde:'Llegó a Chile en 1986 y hoy está en Santiago, Valparaíso y O’Higgins. Es la principal termita que daña casas en Chile.',
+    ataque:'Vive bajo tierra y se come la madera por dentro, así que por fuera no se nota. Cuando el daño aparece, ya está hecho.',
+    parecido:'Esta termita hace el daño por dentro, donde no se ve. Tu gasto funciona igual: casi todo pasa en tu cabeza, en el tiempo que pasas pensando después de decir que sí.',
+    txt:'Cuando dices que sí, por fuera sigues con tu día como si nada. Pero por dentro te quedas pensando en eso: en la ducha, manejando, a las tres de la mañana. La mayor parte de tu gasto no está en lo que hiciste, sino en todo el tiempo que pasas dándole vueltas.',
+    emocion:'Ansiedad: el malestar de imaginar cómo va a reaccionar la otra persona.',
+    emocionUno:'Ansiedad: dejarlo para después te alivia, por un rato, la tensión de empezar.',
+    conductaUno:'Contigo pasa igual: dejas lo tuyo para después con un “parto el lunes”, y luego te culpas por no haber partido.',
+    conducta:'Dices que sí para no arriesgarte a que el otro se moleste, y después repasas la conversación una y otra vez.',
+    distorsion:['Adivinar lo que piensa el otro y esperar lo peor','Das por hecho lo que la otra persona va a pensar (“se va a molestar”) y te lo imaginas peor de lo que suele ser. En psicología se llama lectura de mente y catastrofización.'],
+    mecanismo:['Darle vueltas','Repasar una conversación se siente como resolverla, pero no lo es: mantiene el problema encendido y se asocia con dormir peor. En psicología se llama rumiación.'],
+    fort:'Te importa hacer las cosas bien y te das cuenta de detalles que a otros se les pasan.',
+    ciego:'Pensarlo más no te va a dar una respuesta distinta. Casi siempre ya sabes que no quieres; lo que falta es decirlo.'},
+  bell:{nombre:'La Bellicosus', rasgo:'la Bellicosus', etiqueta:'Bellicosus', cient:'Macrotermes bellicosus',
+    gancho:'No se come la casa, pero levanta al lado un cerro de barro enorme.',
+    enPersona:'Se calla lo que le molesta hasta que un día explota.',
+    peligro:2, peligroTxt:'Baja para una casa',
+    donde:'Vive en las sabanas de África. Su nombre en latín significa “guerrera”.',
+    ataque:'No se come las casas: construye al lado un cerro de barro que puede medir más de siete metros. Puede dañar cultivos y madera, pero lo que más se ve es el cerro.',
+    parecido:'Esta termita no daña la madera: lo que se ve es el cerro que va levantando. Contigo pasa algo parecido. Tu gasto no está en el sí, sino en todo lo que vas guardando hasta que un día se nota.',
+    txt:'Lo que no dices en el momento no desaparece: se va acumulando. Y un día sale todo junto, con alguien que no tenía nada que ver y por algo sin importancia. Después, además de la rabia, te queda la culpa.',
+    emocion:'Rabia guardada: la molestia que no dices en el momento.',
+    emocionUno:'Cansancio con rabia guardada: sientes que te mereces algo después de aguantar todo el día.',
+    conductaUno:'Contigo, la rabia guardada busca salida en un premio: “me lo merezco”, aunque después te pase la cuenta.',
+    conducta:'Te callas para no generar un conflicto y, más adelante, la molestia sale por otro lado.',
+    distorsion:['Achicar lo que te molesta y esperar que el otro se dé cuenta','Le quitas importancia a lo que te molesta (“no es para tanto”) y, al mismo tiempo, esperas que la otra persona se dé cuenta sola (“debería saber que esto me molesta”). Como eso no pasa, la molestia se vuelve resentimiento.'],
+    mecanismo:['Guardarse la emoción','Callarte una emoción no la apaga: el cuerpo sigue igual de tenso, y la molestia termina saliendo con más fuerza y con alguien que no tenía la culpa. En psicología se llama supresión emocional.'],
+    fort:'Aguantas mucho y te importa que haya buen ambiente.',
+    ciego:'Callarte no evita la pelea: la deja para después y la hace más grande. El no más fácil de decir es el que dices cuando el problema todavía es chico.'},
+  muebles:{nombre:'La de los muebles', rasgo:'la termita de los muebles', etiqueta:'De los muebles', cient:'Cryptotermes brevis',
+    gancho:'Vive dentro de los muebles y viaja con ellos.',
+    enPersona:'No le puede decir que no a su familia o a su pareja.',
+    peligro:3, peligroTxt:'Media',
+    donde:'Es originaria del desierto de la costa de Perú y Chile, y hoy está en casi todo el mundo.',
+    ataque:'Vive dentro de la madera seca, sin tocar el suelo: muebles, marcos de puertas, vigas. Viaja escondida en los muebles cuando alguien se cambia de casa, y es la termita que a más lugares nuevos ha llegado.',
+    parecido:'Esta termita vive en los muebles de la casa y se muda con ellos. Tu patrón también vive con tu gente más cercana, y se repite en cada lugar al que llegas.',
+    txt:'Tu gasto está en tu círculo más cercano: tu pareja, tu familia, la gente de siempre. Les dices que sí para no discutir, y lo que se repite no es la situación, sino las personas. Como esta termita, tu patrón viaja contigo: aunque cambies de casa, de trabajo o de relación, vuelve a aparecer.',
+    emocion:'Culpa: sentir que decir que no es fallarle a alguien que quieres.',
+    emocionUno:'Culpa: desconectarte se siente como dejar sola a tu gente.',
+    conductaUno:'Contigo, tu tiempo libre también es para los demás: revisas el teléfono por si alguien te necesita.',
+    conducta:'Te acomodas a lo que necesitan los tuyos, aunque eso te deje sin tiempo para ti.',
+    distorsion:['Sentir que todo depende de ti y creerle a la culpa','Sientes que el bienestar de la otra persona depende de ti (“si no voy, lo dejo solo”), y tomas la culpa como prueba de que estás haciendo algo mal. En psicología se llama personalización y razonamiento emocional.'],
+    mecanismo:['La otra persona se acostumbra','Cada vez que cedes, la otra persona aprende que contigo la respuesta siempre es sí. Por eso el patrón se repite con las mismas personas.'],
+    fort:'Eres leal y cuidas a tu gente.',
+    ciego:'Crees que decir que no va a dañar la relación. Lo que la desgasta, en realidad, es cada sí que das sin sentirlo.'},
+  formosa:{nombre:'La de Formosa', rasgo:'la termita de Formosa', etiqueta:'De Formosa', cient:'Coptotermes formosanus',
+    gancho:'Forma colonias de millones de termitas.',
+    enPersona:'Dice que sí a todo y a todos, casi sin pensarlo.',
+    peligro:5, peligroTxt:'Extrema',
+    donde:'Es originaria del sur de China y se extendió a Estados Unidos, Japón y otros países. Por suerte, no vive en Chile.',
+    ataque:'Sus colonias llegan a millones de termitas, mientras que las de casi todas las demás especies llegan a cientos de miles. Está entre las plagas más destructivas de las ciudades en el mundo.',
+    parecido:'La fuerza de esta termita no está en una sola, sino en millones. Tu gasto tampoco viene de un sí grande: viene de muchos síes chicos, todos los días.',
+    txt:'Tu gasto no viene de un sí grande, sino de muchos chicos. Dices que sí en todas partes y tan rápido que ni te das cuenta. Cada sí por separado parece poco, pero juntos ocupan tu semana entera.',
+    emocion:'Sobrecarga: la sensación de que el día no alcanza y todo es urgente.',
+    emocionUno:'Inercia: sigues haciéndolo antes de alcanzar a decidir.',
+    conductaUno:'Contigo pasa igual: “cinco minutos” que se alargan, porque nunca cortas el primero.',
+    conducta:'Respondes que sí casi en automático, antes de revisar si tienes tiempo o ganas.',
+    distorsion:['Sentir que todo es tu responsabilidad','Sientes que si tú no lo haces nadie lo va a hacer, y que todo lo que pasa a tu alrededor es tarea tuya. En psicología se llama hiperresponsabilidad.'],
+    mecanismo:['Te agradecen y te piden más','Cada sí te trae agradecimiento y más pedidos. Con el tiempo, ser la persona que siempre puede se vuelve tu rol, y salir de ese rol da miedo.'],
+    fort:'Eres capaz, y la gente sabe que puede contar contigo.',
+    ciego:'Como ningún sí parece grave, nunca cortas ninguno. Para empezar, conviene revisar el sí más automático, no el más grande.'},
+  gigante:{nombre:'El Gigante del norte', rasgo:'el Gigante del norte', etiqueta:'Gigante del norte', cient:'Mastotermes darwiniensis',
+    gancho:'Come madera, plástico, cuero y casi cualquier cosa.',
+    enPersona:'Su sí también le cuesta plata, porque regala su trabajo o pone de su bolsillo.',
+    peligro:5, peligroTxt:'Extrema',
+    donde:'Vive solo en el norte de Australia. Es la termita más primitiva que existe hoy.',
+    ataque:'Es la más destructiva de su zona. No se conforma con la madera: ataca árboles, cultivos y construcciones, y se la ha visto comer plástico, cuero y asfalto.',
+    parecido:'Esta termita no se conforma con la madera. La tuya tampoco se conforma con tu tiempo: también se come tu plata.',
+    txt:'Tu termita no solo se come tu tiempo: también se come tu plata. El descuento que nadie te pidió, el trabajo extra que no cobraste, el regalo que no querías hacer.',
+    emocion:'Incomodidad al hablar de plata: miedo a quedar como alguien interesado.',
+    emocionUno:'Le quitas valor a tu propio tiempo: “es solo un rato”.',
+    conductaUno:'Contigo también le bajas el precio a tu tiempo: “es solo un rato”.',
+    conducta:'Regalas tu trabajo, haces descuentos que nadie te pidió o pones de tu bolsillo para evitar un momento incómodo.',
+    distorsion:['Quitarle valor a lo que haces','Le restas importancia a tu trabajo (“no me cuesta nada”), aunque te haya costado horas.'],
+    mecanismo:['Evitar el momento incómodo','Cobrar es un minuto incómodo; no cobrar se paga todo el año. Como el alivio de evitar ese minuto se siente de inmediato, la pérdida se va acumulando sin que la notes.'],
+    fort:'Eres generoso con lo que sabes y con lo que tienes.',
+    ciego:'Cobrar no es pedir un favor: es ponerle precio a tu trabajo.'}
+};
+
+// orden de opciones mezclado, pero estable para cada pregunta
+const mezclar = (arr, semilla) => { let h = 0; for(const c of semilla) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  const a = [...arr]; for(let i=a.length-1;i>0;i--){ h = (h*1103515245+12345) >>> 0; const j = h % (i+1); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+
+// ---------- ILUSTRACIONES ----------
+function termitaSVG(tipo, opc={}){
+  const head = '#C98A3E', head2 = '#A9692A', body = '#F1E6D2', seg = '#CDBB9C';
+  const piernaDerAlta = opc.saludo ? '' : '<path d="M122 150 L152 140 L170 160"/>';
+  const base = `
+   <g stroke="#B9A27E" stroke-width="7" stroke-linecap="round" fill="none">
+     <path d="M78 150 L48 140 L30 160"/><path d="M80 175 L46 182 L34 206"/><path d="M84 198 L56 214 L52 236"/>
+     ${piernaDerAlta}<path d="M120 175 L154 182 L166 206"/><path d="M116 198 L144 214 L148 236"/>
+   </g>
+   <ellipse cx="100" cy="188" rx="38" ry="50" fill="${body}"/>
+   <path d="M66 172 Q100 182 134 172 M64 194 Q100 205 136 194 M70 216 Q100 226 130 216" stroke="${seg}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="100" cy="128" rx="24" ry="16" fill="${body}"/>
+   <g class="ant"><g fill="${head2}"><circle cx="70" cy="28" r="5"/><circle cx="64" cy="20" r="5"/><circle cx="58" cy="13" r="5"/><circle cx="130" cy="28" r="5"/><circle cx="136" cy="20" r="5"/><circle cx="142" cy="13" r="5"/></g>
+   <path d="M82 70 Q74 48 70 30 M118 70 Q126 48 130 30" stroke="${head2}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+   <circle cx="100" cy="92" r="40" fill="${head}"/>
+   <path d="M70 108 Q100 128 130 108" stroke="${head2}" stroke-width="3" fill="none" opacity=".5"/>
+   <g class="ojos"><circle cx="84" cy="86" r="13" fill="#fff"/><circle cx="116" cy="86" r="13" fill="#fff"/>
+   <circle cx="87" cy="88" r="6.5" fill="#17201F"/><circle cx="113" cy="88" r="6.5" fill="#17201F"/>
+   <circle cx="89" cy="85" r="2.2" fill="#fff"/><circle cx="115" cy="85" r="2.2" fill="#fff"/></g>
+   <ellipse cx="74" cy="104" rx="7" ry="4" fill="#E58A7A" opacity=".55"/><ellipse cx="126" cy="104" rx="7" ry="4" fill="#E58A7A" opacity=".55"/>
+   ${opc.saludo ? '<path d="M90 110 Q100 122 110 110" stroke="#5A3412" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<path d="M90 112 L96 120 M110 112 L104 120" stroke="#5A3412" stroke-width="4" stroke-linecap="round"/>'}`;
+  let pre = '', post = '';
+  if(opc.saludo){
+    post = `<g class="brazo"><path d="M122 150 L150 122 L160 92" stroke="#B9A27E" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="161" cy="88" r="7" fill="#B9A27E"/></g>`;
+  } else if(tipo==='sub'){
+    pre = `<path d="M0 238 Q100 205 200 238 L200 252 L0 252Z" fill="#5A3B22"/><ellipse cx="100" cy="240" rx="70" ry="10" fill="#2A1A0B"/>`;
+    post = `<path d="M60 74 Q100 28 140 74 Z" fill="#E9B44C"/><rect x="56" y="70" width="88" height="9" rx="4" fill="#C8922E"/><circle cx="100" cy="52" r="9" fill="#FFF3C4" stroke="#C8922E" stroke-width="3"/><path d="M108 46 L190 6 L196 40 Z" fill="#FFF3C4" opacity=".35"/>`;
+  } else if(tipo==='bell'){
+    pre = `<path d="M118 252 L150 120 Q160 96 170 120 L200 252Z" fill="#8A5A2B"/><circle cx="160" cy="88" r="9" fill="#CFC9BD" opacity=".8"/><circle cx="170" cy="70" r="12" fill="#CFC9BD" opacity=".6"/><circle cx="158" cy="50" r="14" fill="#CFC9BD" opacity=".4"/>`;
+    post = `<path d="M66 64 Q100 50 134 64 L132 73 Q100 60 68 73Z" fill="#C0392B"/><path d="M132 66 l18 4 l-6 11Z" fill="#A93226"/><path d="M72 72 L94 80 M128 72 L106 80" stroke="#5A3412" stroke-width="5" stroke-linecap="round"/><g stroke="#C0392B" stroke-width="4" stroke-linecap="round" fill="none" transform="translate(152 40)"><path d="M-9 -3 q5 0 5 -6 M3 -9 q0 5 6 5 M9 3 q-5 0 -5 6 M-3 9 q0 -5 -6 -5"/></g>`;
+  } else if(tipo==='muebles'){
+    pre = `<rect x="2" y="184" width="44" height="34" rx="6" fill="#A4650F"/><rect x="14" y="176" width="20" height="10" rx="4" fill="none" stroke="#7A4F24" stroke-width="4"/><path d="M2 198 H46" stroke="#7A4F24" stroke-width="3"/>`;
+    post = `<ellipse cx="48" cy="236" rx="16" ry="8" fill="#E58A7A"/><ellipse cx="152" cy="236" rx="16" ry="8" fill="#E58A7A"/><ellipse cx="48" cy="232" rx="9" ry="4" fill="#FBF8F2" opacity=".8"/><ellipse cx="152" cy="232" rx="9" ry="4" fill="#FBF8F2" opacity=".8"/>`;
+  } else if(tipo==='formosa'){
+    const mini = (x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="100" cy="188" rx="38" ry="50" fill="${body}"/><circle cx="100" cy="92" r="40" fill="${head}"/><circle cx="86" cy="86" r="10" fill="#fff"/><circle cx="114" cy="86" r="10" fill="#fff"/><circle cx="88" cy="88" r="5" fill="#17201F"/><circle cx="112" cy="88" r="5" fill="#17201F"/><path d="M62 74 Q100 36 138 74Z" fill="#F28C28"/></g>`;
+    pre = mini(-6,150,.36) + mini(150,158,.33) + mini(158,40,.28) + `<rect x="20" y="226" width="40" height="14" fill="#C8924F"/><rect x="146" y="232" width="34" height="12" fill="#C8924F"/>`;
+    post = `<path d="M60 76 Q100 30 140 76 Z" fill="#F28C28"/><rect x="54" y="72" width="92" height="9" rx="4" fill="#D06F14"/><rect x="96" y="40" width="8" height="34" rx="3" fill="#D06F14"/>`;
+  } else if(tipo==='gigante'){
+    post = `<path d="M100 118 C130 126 150 110 170 120 S196 150 186 168" stroke="#17201F" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="176" y="164" width="18" height="16" rx="3" fill="#646B67"/><path d="M181 180 v8 M189 180 v8" stroke="#646B67" stroke-width="3"/>
+            <g transform="rotate(-14 30 200)"><rect x="6" y="186" width="50" height="34" rx="6" fill="#7A4F24"/><rect x="14" y="178" width="34" height="14" rx="3" fill="#7FB069"/><path d="M6 200 H56" stroke="#5A3412" stroke-width="3"/></g>`;
+  }
+  const inner = `<g class="cuerpo">${pre}${base}${post}</g>`;
+  if(opc.interno) return inner;
+  return `<svg viewBox="0 0 200 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de una termita"${opc.clase?` class="${opc.clase}"`:''}>${inner}</svg>`;
+}
+const svgURL = svg => 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+
+function ilusEscena(i){
+  const asoma = (x,y,s,flip) => `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${termitaSVG('x',{interno:true})}</g>`;
+  const fondo = `<rect width="360" height="150" fill="#F3EDE2"/><path d="M0 128 H360" stroke="#CFC9BD" stroke-width="2"/>`;
+  const esc = [
+    // 0 · algo a lo que fuiste: torta, globos y banderines
+    `<path d="M20 22 Q110 50 200 22 Q270 46 340 20" stroke="#A4650F" stroke-width="2" fill="none"/>
+     <path d="M48 30 l8 16 l8 -14Z M92 38 l8 16 l8 -15Z M138 36 l8 16 l8 -16Z M232 32 l8 16 l8 -15Z M280 34 l8 16 l8 -16Z" fill="#E9B44C"/>
+     <ellipse cx="292" cy="70" rx="17" ry="21" fill="#E58A7A"/><path d="M292 91 q-4 18 4 36" stroke="#646B67" fill="none"/>
+     <ellipse cx="318" cy="62" rx="15" ry="19" fill="#A4650F"/><path d="M318 81 q4 20 -4 46" stroke="#646B67" fill="none"/>
+     <rect x="128" y="86" width="104" height="42" rx="6" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/><rect x="128" y="96" width="104" height="8" fill="#E58A7A"/>
+     <rect x="148" y="70" width="5" height="16" fill="#E9B44C"/><rect x="178" y="70" width="5" height="16" fill="#E9B44C"/><rect x="208" y="70" width="5" height="16" fill="#E9B44C"/>
+     <path d="M150 64 q3 -6 0 -10 q-3 4 0 10Z M180 64 q3 -6 0 -10 q-3 4 0 10Z M210 64 q3 -6 0 -10 q-3 4 0 10Z" fill="#F28C28"/>
+     ${asoma(30,78,.22)}`,
+    // 1 · algo que hiciste por otro: auto, llaves y caja
+    `<rect x="60" y="74" width="170" height="40" rx="12" fill="#A4650F"/><path d="M90 74 L112 50 H178 L204 74Z" fill="#C98A3E"/><path d="M118 56 H150 V72 H104Z M156 56 H176 L196 72 H156Z" fill="#BFE0EA"/>
+     <circle cx="100" cy="116" r="15" fill="#17201F"/><circle cx="100" cy="116" r="6" fill="#CFC9BD"/><circle cx="192" cy="116" r="15" fill="#17201F"/><circle cx="192" cy="116" r="6" fill="#CFC9BD"/>
+     <rect x="250" y="78" width="62" height="50" fill="#D8A465" stroke="#7A4F24" stroke-width="2"/><path d="M250 92 H312 M281 78 V92" stroke="#7A4F24" stroke-width="2"/>
+     <g transform="translate(270 30) rotate(20)"><circle r="10" fill="none" stroke="#646B67" stroke-width="4"/><rect x="8" y="-3" width="28" height="6" fill="#646B67"/><rect x="28" y="2" width="4" height="8" fill="#646B67"/></g>
+     ${asoma(222,52,.2,true)}`,
+    // 2 · algo que no cobraste: etiqueta de precio tachada y regalo
+    `<g transform="rotate(-12 150 75)"><path d="M90 50 H200 L226 75 L200 100 H90Z" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/><circle cx="206" cy="75" r="6" fill="#F3EDE2" stroke="#17201F" stroke-width="2"/>
+     <text x="112" y="88" font-family="Georgia, serif" font-weight="800" font-size="34" fill="#17201F">$$$</text></g>
+     <path d="M84 104 L232 46" stroke="#C0392B" stroke-width="6" stroke-linecap="round"/>
+     <rect x="258" y="78" width="60" height="50" fill="#E58A7A"/><rect x="252" y="66" width="72" height="16" fill="#E9B44C"/><rect x="282" y="66" width="12" height="62" fill="#E9B44C"/>
+     <path d="M288 66 q-22 -26 -6 -26 q10 0 6 26 q4 -26 14 -26 q16 0 -14 26" fill="none" stroke="#A4650F" stroke-width="4"/>
+     ${asoma(20,74,.2)}`,
+    // 3 · aceptaste por no discutir: calendario y burbujas
+    `<rect x="44" y="28" width="120" height="100" rx="10" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/><rect x="44" y="28" width="120" height="24" rx="10" fill="#A4650F"/><rect x="44" y="42" width="120" height="10" fill="#A4650F"/>
+     <g fill="#CFC9BD">${[0,1,2,3,4].map(c=>[0,1,2].map(r=>`<rect x="${56+c*21}" y="${62+r*20}" width="14" height="12" rx="3"/>`).join('')).join('')}</g>
+     <rect x="98" y="82" width="14" height="12" rx="3" fill="#E9B44C"/><path d="M94 78 L116 98 M116 78 L94 98" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/>
+     <path d="M196 40 h124 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-96 l-16 14 v-14 h-12 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12Z" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/>
+     <text x="212" y="72" font-family="Figtree, sans-serif" font-weight="700" font-size="17" fill="#17201F">¿Mejor el sábado?</text>
+     <path d="M244 100 h58 a10 10 0 0 1 10 10 v8 a10 10 0 0 1 -10 10 h-46 l-14 10 v-10 a10 10 0 0 1 -8 -10 v-8 a10 10 0 0 1 10 -10Z" fill="#E9B44C"/>
+     <text x="256" y="120" font-family="Figtree, sans-serif" font-weight="700" font-size="16" fill="#17201F">Dale…</text>`,
+    // 4 · algo que no dijiste: burbuja con cierre
+    `<path d="M70 26 h220 a18 18 0 0 1 18 18 v50 a18 18 0 0 1 -18 18 h-150 l-26 22 v-22 h-44 a18 18 0 0 1 -18 -18 v-50 a18 18 0 0 1 18 -18Z" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/>
+     <path d="M90 69 H270" stroke="#646B67" stroke-width="10" stroke-dasharray="4 4"/><path d="M90 69 H270" stroke="#646B67" stroke-width="2"/>
+     <rect x="262" y="58" width="18" height="24" rx="4" fill="#E9B44C" stroke="#A4650F" stroke-width="2"/><circle cx="271" cy="77" r="3" fill="#A4650F"/>
+     ${asoma(300,70,.2,true)}`
+  ];
+  return `<svg class="ilus" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${fondo}${esc[i]}</svg>`;
+}
+
+// ---------- VIGA ----------
+// Ilustración de cada tipo de no: persona (un favor), compromiso (agenda llena), uno (teléfono de noche)
+function ilusTipo(tipo){
+  if(tipo==='persona') return ilusEscena(1);
+  const asoma = (x,y,s,flip) => `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${termitaSVG('x',{interno:true})}</g>`;
+  let g;
+  if(tipo==='compromiso'){
+    const celdas = [0,1,2,3,4].map(c=>[0,1,2].map(r=>{ const x=52+c*22, y=60+r*21; const lleno = (c+r)%4!==3;
+      return `<rect x="${x}" y="${y}" width="16" height="14" rx="3" fill="${lleno?'#E9B44C':'#CFC9BD'}"/>`; }).join('')).join('');
+    const lineas = [0,1,2,3,4].map(i=>`<rect x="232" y="${58+i*14}" width="9" height="9" rx="2" fill="${i<2?'#A4650F':'#fff'}" stroke="#A4650F" stroke-width="1.5"/><rect x="246" y="${60+i*14}" width="${38+((i*13)%18)}" height="5" rx="2.5" fill="#CFC9BD"/>`).join('');
+    g = `<rect width="360" height="150" fill="#F3EDE2"/><path d="M0 132 H360" stroke="#CFC9BD" stroke-width="2"/>
+      <rect x="40" y="24" width="124" height="104" rx="10" fill="#FBF8F2" stroke="#17201F" stroke-width="2.5"/>
+      <rect x="40" y="24" width="124" height="24" rx="10" fill="#A4650F"/><rect x="40" y="38" width="124" height="10" fill="#A4650F"/>
+      ${celdas}<path d="M152 112 l10 10 M162 112 l-10 10" stroke="#C0392B" stroke-width="3" stroke-linecap="round"/>
+      <rect x="216" y="28" width="96" height="104" rx="8" fill="#D8A465" stroke="#7A4F24" stroke-width="2"/>
+      <rect x="244" y="20" width="40" height="16" rx="5" fill="#646B67"/>
+      <rect x="226" y="46" width="76" height="80" rx="4" fill="#FBF8F2"/>${lineas}
+      ${asoma(300,66,.2,true)}`;
+  } else {
+    const estrellas = [[40,28],[78,52],[112,20],[236,24],[262,58],[330,90],[22,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#E9B44C" opacity=".7"/>`).join('');
+    g = `<rect width="360" height="150" fill="#1F3132"/>${estrellas}
+      <circle cx="304" cy="38" r="20" fill="#E9B44C"/><circle cx="314" cy="31" r="18" fill="#1F3132"/>
+      <ellipse cx="170" cy="150" rx="150" ry="22" fill="#2B4244"/>
+      <rect x="132" y="16" width="84" height="124" rx="14" fill="#101A1B" stroke="#3A5254" stroke-width="2"/>
+      <rect x="139" y="30" width="70" height="98" rx="5" fill="#BFE0EA"/>
+      <text x="174" y="27" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="9" fill="#9AA6A2">23:47</text>
+      <path d="M166 66 l18 11 l-18 11Z" fill="#17201F" opacity=".75"/>
+      <rect x="147" y="110" width="54" height="5" rx="2.5" fill="#fff"/><rect x="147" y="110" width="40" height="5" rx="2.5" fill="#C0392B"/>
+      <path d="M150 16 q-30 -6 -40 14" stroke="#E9B44C" stroke-width="0" fill="none"/>
+      ${asoma(214,74,.2,true)}`;
+  }
+  return `<svg class="ilus" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${g}</svg>`;
+}
+
+// ---------- ESTADO ----------
+const nuevoEstado = () => ({ruta:null, V:0, marcas:{}, filas:{}, elegidas:null, vioRescate:false, dura:null, decide:null, cuerpo:null, arq:{}, enNoSaber:false, nombre:'', telefono:'', acepto:false, sesion:''});
+let S = nuevoEstado();
+let paso = 0, timerCalculo = null;
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + Math.round(n).toLocaleString('es-CL');
+const fmtH = h => (Math.round(h*10)/10).toLocaleString('es-CL');
+const fmtHa = h => Math.round(h).toLocaleString('es-CL');
+const vib = () => { try{ navigator.vibrate && navigator.vibrate(12) }catch(e){} };
+const idsMarcados = () => SITUACIONES.map(s=>s.id).filter(id=>S.marcas[id]);
+const esc = s => String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esUno = () => { const s = SIT_POR_ID[S.dura]; return !!s && s.tipo==='uno'; };
+const filasIds = () => { const m = idsMarcados(); return m.length > MAX_FILAS ? (S.elegidas||[]) : m; };
+// ---------- LA CASA ----------
+// Se va dañando a medida que la persona responde: cada situación marcada trae una termita,
+// y las horas al año abren túneles, grietas y al final la derrumban.
+const HUECOS = [[122,58],[236,100],[150,102],[204,58],[132,94],[244,72],[160,60],[226,90],[118,80],[246,106],[198,96],[140,72],[214,76],[128,106],[176,60],[156,88]];
+const TERMI_POS = [[104,96],[252,64],[194,40],[146,32],[200,100],[232,96],[116,60],[246,86],[160,96],[172,54]];
+const ESTADOS = [[0,'intacta'],[0.001,'con túneles'],[0.3,'con grietas'],[0.55,'comprometida'],[0.8,'a punto de caer'],[1,'derrumbada']];
+let casaD = -1, casaN = -1;
+function armaCasa(){
+  const svg = $('#vigaSvg'); svg.setAttribute('viewBox','0 0 360 132');
+  svg.innerHTML = `
+  <defs><linearGradient id="mad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8A465"/><stop offset="1" stop-color="#B07A3E"/></linearGradient></defs>
+  <rect x="0" y="114" width="360" height="18" rx="3" fill="#24332F"/><path d="M0 114 H360" stroke="#3F5A4E" stroke-width="3"/>
+  <g fill="#3F5A4E"><circle cx="40" cy="96" r="16"/><circle cx="56" cy="88" r="13"/><rect x="44" y="96" width="6" height="18"/></g>
+  <g id="cWalls" style="transform-box:view-box;transform-origin:110px 114px;transition:transform 1s cubic-bezier(.3,1.3,.5,1)">
+    <rect x="110" y="52" width="140" height="62" fill="url(#mad)"/>
+    <path d="M110 64H250M110 76H250M110 88H250M110 100H250" stroke="#8A5A28" stroke-opacity=".35"/>
+    <rect x="124" y="64" width="28" height="22" rx="2" fill="#BFE0EA" stroke="#5A3412" stroke-width="2"/>
+    <rect x="208" y="64" width="28" height="22" rx="2" fill="#BFE0EA" stroke="#5A3412" stroke-width="2"/>
+    <rect x="166" y="80" width="28" height="34" rx="2" fill="#7A4F24"/><circle cx="188" cy="98" r="2" fill="#E9B44C"/>
+    <g id="cHuecos"></g><g id="cGrietas" stroke="#2A1A0B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+  </g>
+  <g id="cTecho" style="transform-box:view-box;transform-origin:262px 54px;transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)">
+    <rect x="216" y="16" width="14" height="26" fill="#7A2E1C"/>
+    <path d="M98 54 L180 12 L262 54 Z" fill="#A4412A"/>
+    <path d="M98 54 L180 12 L262 54" stroke="#6E2A19" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <g id="cHuecosTecho"></g>
+  </g>
+  <g id="cEscombros"></g><g id="cPolvo"></g><g id="cTermitas"></g>`;
+}
+function dibujaViga(){
+  const {Hw, horasAno} = calcularGasto(S);
+  if(!$('#cTecho')) armaCasa();
+  const d = Math.min(1, Hw/20), nM = idsMarcados().length;
+  const kH = Math.round(d*HUECOS.length);
+  $('#cHuecos').innerHTML = HUECOS.slice(0,kH).map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${3+i%3}" ry="${2+i%2}" fill="#2A1A0B"/>`).join('');
+  $('#cHuecosTecho').innerHTML = d>=0.4 ? `<ellipse cx="150" cy="40" rx="5" ry="3" fill="#2A1A0B"/><ellipse cx="206" cy="36" rx="4" ry="3" fill="#2A1A0B"/>` : '';
+  let gr = '';
+  if(d>=0.3) gr += `<path d="M112 54 l10 12 l-6 9 l9 14 l-4 10"/>`;
+  if(d>=0.45) gr += `<path d="M126 66 l9 7 l6 -4 l8 9" stroke="#fff" stroke-width="1.5"/>`;
+  if(d>=0.55) gr += `<path d="M248 54 l-8 14 l5 10 l-7 16 l4 12"/><path d="M210 66 l8 8 l-3 5 l9 6" stroke="#fff" stroke-width="1.5"/>`;
+  if(d>=0.7) gr += `<path d="M194 82 l-10 10 l6 6 l-8 12"/>`;
+  $('#cGrietas').innerHTML = gr;
+  $('#cWalls').style.transform = d>=1 ? 'skewX(-12deg) scaleY(.5)' : (d>=0.6 ? `skewX(${-(d-0.6)*22}deg)` : 'none');
+  $('#cTecho').style.transform = d>=1 ? 'translate(-8px,56px) rotate(6deg)' : (d>=0.45 ? `translate(0,${(d-0.45)*16}px) rotate(${(d-0.45)*20}deg)` : 'none');
+  $('#cEscombros').innerHTML = d>=0.7 ? `<g fill="#9C6A33"><rect x="254" y="106" width="12" height="7" rx="1" transform="rotate(-12 260 110)"/><rect x="268" y="108" width="8" height="5" rx="1"/>${d>=1?'<rect x="92" y="104" width="16" height="9" rx="1" transform="rotate(14 100 108)"/><rect x="280" y="104" width="14" height="8" rx="1" transform="rotate(-20 287 108)"/><rect x="196" y="106" width="18" height="7" rx="1"/>':''}</g>` : '';
+  $('#cPolvo').innerHTML = d>=1 ? `<g fill="#CFC9BD" class="polvo"><circle cx="120" cy="104" r="12" opacity=".35"/><circle cx="250" cy="100" r="14" opacity=".3"/><circle cx="186" cy="96" r="18" opacity=".25"/></g>` : '';
+  const nT = Math.min(TERMI_POS.length, nM + (d>0 ? Math.ceil(d*3) : 0));
+  $('#cTermitas').innerHTML = TERMI_POS.slice(0,nT).map(([x,y0],i)=>{ const y = d>=1 && y0<70 ? y0+50 : y0; return `<g transform="translate(${x} ${y}) scale(.085)" class="tmini" style="animation-delay:${i*0.15}s">${termitaSVG('x',{interno:true})}</g>`; }).join('');
+  const est = [...ESTADOS].reverse().find(([m])=>d>=m)[1];
+  $('#estado').textContent = est;
+  if(casaD >= 0 && (d > casaD + 0.001 || nM > casaN)){ const s=$('#vigaSvg'); s.classList.remove('tiembla'); void s.getBoundingClientRect(); s.classList.add('tiembla'); }
+  casaD = d; casaN = nM;
+  $('#horas').textContent = fmtHa(horasAno);
+}
+
+// ---------- FLUJO ----------
+function pantallas(){
+  const l = ['portada','datos','hormiga','tipos','como','hora1','hora2','lista:persona','lista:compromiso','lista:uno'];
+  const m = idsMarcados();
+  if(!m.length && !S.vioRescate) l.push('rescate');
+  if(m.length > MAX_FILAS) l.push('elegir');
+  const f = filasIds();
+  f.forEach(id=>l.push('fila:'+id));
+  if(f.length){ if(f.length>1) l.push('aha1'); l.push('aha2','cuerpo','aha3'); }
+  l.push('especies', ...PREGUNTAS.map(q=>q.id), 'calcula', 'resultado');
+  return l;
+}
+function ir(n){
+  vib(); clearTimeout(timerCalculo); S.enNoSaber = false;
+  const cur = $('#stage').firstElementChild;
+  const go = ()=>{ paso = Math.max(0, n); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  if(cur){ cur.classList.add('sale'); setTimeout(go,230); } else go();
+}
+const siguiente = ()=> ir(paso+1);
+const irA = id => ir(pantallas().indexOf(id));
+// Volver: a la pantalla anterior. La pantalla del cálculo se salta, porque avanza sola.
+function atras(){
+  if(S.enNoSaber){ ir(0); return; }
+  const l = pantallas(); let n = paso-1;
+  if(l[n]==='calcula') n--;
+  if(n >= 0) ir(n);
+}
+function render(quieto){
+  const l = pantallas(), id = l[paso];
+  const pasosAntes = document.querySelectorAll('.paso').length;
+  const conViga = /^(lista|fila):/.test(id) || id.startsWith('aha') || ['cuerpo','elegir','rescate'].includes(id);
+  $('#viga').classList.toggle('off', !conViga);
+  $('#stage').classList.toggle('sinviga', !conViga);
+  // la barra de progreso avanza rápido al principio (reduce el abandono)
+  const f = paso/(l.length-1); $('#prog').style.width = Math.round(Math.sqrt(f)*100)+'%';
+  $('#top').style.visibility = id==='portada' ? 'hidden' : 'visible';
+  $('#atras').style.visibility = (id==='portada' || id==='calcula') ? 'hidden' : 'visible';
+  let html;
+  if(id.startsWith('lista:')) html = VISTAS.lista(id.slice(6));
+  else if(id.startsWith('fila:')) html = VISTAS.fila(id.slice(5));
+  else if(/^q\d$/.test(id)) html = VISTAS.pregunta(id);
+  else html = VISTAS[id]();
+  $('#stage').innerHTML = `<section class="screen${quieto?' q':''}">${html}</section>`;
+  if(quieto){ const ps=document.querySelectorAll('.paso'); if(ps.length>pasosAntes) ps[ps.length-1].classList.add('nuevo'); }
+  dibujaViga();
+  if(quieto) return;
+  if(id==='calcula') animaCalculo();
+  if(id==='resultado') animaResultado();
+  enviar('pantalla', {id});
+}
+
+// ---------- VISTAS ----------
+const VISTAS = {
+  portada: ()=>`
+    ${termitaSVG('saludo',{saludo:true, clase:'portada-termita'})}
+    <div class="eyebrow">Jennifer Vergara · psicóloga clínica</div>
+    <h1>¿Qué termita te está <em>comiendo?</em></h1>
+    <p class="lead">Cada vez que dices que sí cuando en realidad querías decir que no, pagas un precio: tiempo, energía, plata o tranquilidad. Ese precio no se nota en el momento, pero se va sumando, como una termita que se come la madera por dentro. A eso le llamamos <b>gasto termita</b>.</p>
+    <p class="lead">Este test te muestra <b>cuánto te va a costar este año</b> y qué tipo de termita es la tuya, es decir, de qué forma sueles decir que sí.</p>
+    <div class="reloj"><i></i> Unos 6 minutos</div>
+    <button class="btn oro" onclick="siguiente()">Empezar el test</button>
+    <button class="btn fantasma" onclick="noSaber()">Prefiero no saber</button>
+    <p class="pie">Es una herramienta de autoconocimiento, no una evaluación clínica. Tus respuestas se calculan en tu celular; solo guardamos tu nombre, tu teléfono y tu resultado si nos das permiso.</p>`,
+  datos: ()=>`
+    <div class="eyebrow">Antes de empezar</div>
+    <h2>¿Cómo te llamas?</h2>
+    <p class="chico">Fer quiere saber quién hace el test. Con tu teléfono te puede escribir para contarte qué significa tu resultado y cuál sería tu primer paso.</p>
+    <label class="campo"><span>Tu nombre</span><input id="nombre" autocomplete="given-name" maxlength="60" value="${esc(S.nombre)}"></label>
+    <label class="campo"><span>Tu teléfono (WhatsApp)</span><input id="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+56 9 1234 5678" value="${esc(S.telefono)}"></label>
+    <label class="consent"><input type="checkbox" id="acepto" ${S.acepto?'checked':''}><span>Acepto que Jennifer Vergara guarde mi nombre, mi teléfono y mi resultado para contactarme sobre este test y sus programas. Puedo pedir que los borre cuando quiera escribiéndole a @${CONFIG.igHandle}.</span></label>
+    <p class="error" id="errDatos"></p>
+    <button class="btn oro" onclick="guardaDatos()">Seguir</button>`,
+  nosaber: ()=>`<div class="aha">
+      <div class="eyebrow">Te entiendo</div>
+      <h2>Las termitas tampoco quieren que <em>las veas.</em></h2>
+      <p class="lead">Por eso pueden pasar años sin que se noten: cuando aparece el daño, ya avanzaron mucho. El test toma unos minutos, y lo que descubras queda solo en tu celular.</p>
+      <button class="btn oro" onclick="ir(1)">Está bien, quiero hacerlo</button></div>`,
+  hormiga: ()=>`
+    <div class="eyebrow">Antes de empezar</div>
+    <h2>¿Qué es el <em>gasto termita?</em></h2>
+    <p class="lead">Seguro conoces el gasto hormiga: el café de todos los días, el delivery, la suscripción que olvidaste. Son gastos chicos de plata que, sumados, se notan a fin de mes.</p>
+    <p class="lead">El gasto termita es otra cosa. Es todo lo que pierdes cuando dices que sí a algo que no querías hacer: las horas que le dedicas, las horas que después te quedas pensando en eso, el cansancio y, a veces, también plata.</p>
+    <div class="hormiga">
+      <div><b>Gasto hormiga</b>Qué pierdes: plata.<br>Dónde se ve: en la cartola del banco.</div>
+      <div class="t"><b>Gasto termita</b>Qué pierdes: tiempo, energía, tranquilidad y, a veces, plata.<br>Dónde se ve: en ninguna parte, hasta que lo sumas.</div>
+    </div>
+    <div class="clave">A veces un gasto hormiga es <b>consecuencia</b> de un gasto termita. Por ejemplo, llegas sin energía después de un día entero cumpliéndole a todos y pides delivery porque ya no te dan las fuerzas para cocinar.</div>
+    <button class="btn oro" onclick="siguiente()">Entendido</button>`,
+  tipos: ()=>`
+    <div class="eyebrow">Tres tipos de sí</div>
+    <h2>Hay tres situaciones en las que solemos decir que sí <em>cuando queríamos decir que no.</em></h2>
+    <div class="tres">
+      <div><span class="ic">🙋</span><b>1. Cuando alguien te pide algo</b>Por ejemplo, un amigo te pide que lo lleves al aeropuerto, tu jefe te escribe un domingo o un cliente te pide un descuento. No querías hacerlo, pero dijiste que sí.</div>
+      <div><span class="ic">📋</span><b>2. Cuando aceptas un compromiso que no te cabe</b>Por ejemplo, organizar el cumpleaños de alguien, sumarte a un proyecto o quedar a cargo de un grupo. Las ganas no eran el problema: no tenías el tiempo o la energía, y aceptaste igual.</div>
+      <div class="t"><span class="ic">🌙</span><b>3. Cuando te dices que sí a ti</b>Por ejemplo, te prometiste dormir temprano y te quedaste en el teléfono hasta tarde, o dijiste que hoy empezabas algo y lo dejaste para el lunes. Aquí nadie te pidió nada: te convenciste de seguir, aunque sabías que después te ibas a arrepentir.</div>
+    </div>
+    <div class="clave">Hacer un favor o aceptar un compromiso no tiene nada de malo. El problema es <b>decir que sí cuando querías decir que no</b>: ese sí es el que te cuesta. Los tres tipos suman a tu gasto termita, y el tercero es el que menos se nota, porque nadie te lo pide.</div>
+    <button class="btn oro" onclick="siguiente()">Entendido</button>`,
+  como: ()=>`
+    <div class="eyebrow">Cómo es el test</div>
+    <h2>El test tiene dos partes.</h2>
+    <div class="partes">
+      <div><b>Parte 1 · Cuánto te cuesta</b>Te muestro tres listas con situaciones comunes, una por cada tipo de sí, y marcas las que te pasaron en el último mes. Por cada una te pregunto cada cuánto te pasa y cuánto tiempo te quita, sumando el rato que pasas pensando en eso antes y después. Con eso calculamos cuánto te cuesta en un año.</div>
+      <div><b>Parte 2 · Qué termita es la tuya</b>Respondes ocho preguntas sobre cómo reaccionas cuando te piden algo. Con eso vemos de qué forma sueles decir que sí.</div>
+    </div>
+    <p class="lead" style="font-size:16.5px;margin-top:18px"><b>Dos consejos para que el resultado sea real:</b></p>
+    <ol class="pasos-lista">
+      <li>Si no te acuerdas de nada, revisa tu calendario y tus conversaciones de WhatsApp del último mes. Ahí aparecen cosas que no recordabas.</li>
+      <li>Si dudas entre dos respuestas, elige la más baja. Es mejor un número que se queda corto que uno inflado.</li>
+    </ol>
+    <p class="chico">En la parte de abajo de la pantalla vas a ver una viga de madera. A medida que respondas, se va llenando de túneles según las horas que te cuesta cada sí.</p>
+    <button class="btn oro" onclick="siguiente()">Empezar</button>`,
+  hora1: ()=>`
+    <div class="eyebrow">Primero, lo que vale tu tiempo</div>
+    <h2>¿De qué forma generas tus ingresos hoy?</h2>
+    <p class="chico">Para calcular cuánto te cuestan en plata las horas que pierdes, necesitamos saber cuánto vale una hora de tu tiempo. Este dato no sale de tu celular.</p>
+    <div class="ops">${RUTAS.map(([k,t,s,i])=>`<button class="op ${S.ruta===k?'sel':''}" onclick="S.ruta='${k}';siguiente()"><span class="ic">${i}</span><span>${t}<small>${s}</small></span></button>`).join('')}</div>`,
+  hora2: ()=>{
+    const porHora = S.ruta==='indep';
+    const q = {indep:'¿Cuánto cobras por una hora de trabajo?', sueldo:'¿Cuál es tu sueldo líquido al mes?', productos:'¿Cuánto te queda al mes, después de pagar los costos?', empresa:'¿Cuánto retiras al mes de tu empresa, sumando sueldo y utilidades?', nada:'¿Cuánto ganabas al mes, o cuánto te pagarían por lo que sabes hacer?'}[S.ruta];
+    const vals = porHora ? COBRO : MENSUAL;
+    return `<div class="eyebrow">Primero, lo que vale tu tiempo</div><h2>${q}</h2>
+      <p class="chico">${porHora ? 'Pon lo que cobras de verdad, no lo que te gustaría cobrar.' : `Dividimos ese monto en ${CONFIG.divisorMensual}, que son las horas de trabajo de un mes con la jornada de 42 horas. Así sale lo que vale tu hora.`}</p>
+      <div class="chips">${vals.map((v,i)=>`<button class="chip" onclick="ponHora(${v})">${fmt(v)}${i===vals.length-1?' o más':''}</button>`).join('')}</div>
+      <div class="otro"><input id="otroMonto" inputmode="numeric" placeholder="Otro monto" aria-label="Escribir otro monto"><button class="btn oro" onclick="ponHora(+document.getElementById('otroMonto').value.replace(/\\D/g,''))">Listo</button></div>`;
+  },
+  lista: tipo=>{
+    const T = TIPOS[tipo], items = SITUACIONES.filter(s=>s.tipo===tipo);
+    const n = ['persona','compromiso','uno'].indexOf(tipo)+1;
+    const algun = items.some(s=>S.marcas[s.id]);
+    return `<div class="escena">${ilusTipo(tipo)}<div class="cuerpo">
+      <div class="num">Parte 1 · Lista ${n} de 3 · ${T.nombre}</div>
+      <h3>${T.titulo}</h3><div class="ej">${T.sub}</div>
+      <div class="checks">${items.map(s=>`<button class="check ${S.marcas[s.id]?'sel':''}" onclick="marcaSit('${s.id}')" aria-pressed="${!!S.marcas[s.id]}"><span class="caja"></span><span><b>${s.t}</b><small>${s.ej}</small></span></button>`).join('')}</div>
+      <p class="pista">¿No te acuerdas de ninguna? Revisa tu calendario y tus conversaciones de WhatsApp del último mes.</p>
+      ${tipo==='uno'?`<p class="aviso">Si lo que te pasa tiene que ver con alcohol, drogas, apuestas o con la forma en que comes, este test no es la herramienta adecuada. En ese caso, lo mejor es conversarlo con un profesional.</p>`:''}
+      <button class="btn oro" onclick="siguiente()">${algun?'Seguir':'No me pasó ninguna'}</button>
+    </div></div>`;
+  },
+  rescate: ()=>`<div class="aha">
+      <div class="eyebrow">No marcaste ninguna situación</div>
+      <h2>Antes de seguir, revisa tu <em>calendario y tu WhatsApp.</em></h2>
+      <p class="lead">Cuando uno dice que sí en automático, pasa tan rápido que después cuesta acordarse. Por eso, más que tratar de recordar, conviene mirar.</p>
+      <div class="expl">Abre tu calendario y tus conversaciones del último mes, y pregúntate: <b>¿qué hice que no quería hacer?</b> Casi siempre aparecen cosas chicas, como un favor, un mensaje de trabajo que contestaste de noche o una vez que te acostaste más tarde de lo que querías. Esas también cuentan.</div>
+      <button class="btn oro" onclick="revisarListas()">Volver a las listas</button>
+      <button class="btn fantasma" onclick="sinNada()">Revisé y no encontré nada</button></div>`,
+  elegir: ()=>{
+    const m = idsMarcados(), el = S.elegidas||[];
+    return `<div class="eyebrow">Marcaste ${m.length} situaciones</div><h2>Elige las <em>cinco</em> que más te pesan.</h2>
+      <p class="chico">Te voy a hacer preguntas sobre esas cinco. Las otras no entran en el cálculo, así que tu número va a quedar más bajo que el real, nunca inflado.</p>
+      <div class="ops">${m.map(id=>{ const s=SIT_POR_ID[id], on=el.includes(id);
+        return `<button class="op ${on?'sel':''}" onclick="eligeFila('${id}')"><span class="ic">${TIPOS[s.tipo].ic}</span><span>${s.t}<small>${TIPOS[s.tipo].nombre}</small></span></button>`; }).join('')}</div>
+      <button class="btn oro" ${el.length?'':'disabled'} onclick="siguiente()">Seguir con ${el.length} de ${MAX_FILAS}</button>`;
+  },
+  fila: id=>{
+    const s = SIT_POR_ID[id], f = S.filas[id] || (S.filas[id] = {});
+    const ids = filasIds(), i = ids.indexOf(id), uno = s.tipo==='uno';
+    let h = `<div class="escena">${ilusTipo(s.tipo)}<div class="cuerpo">
+      <div class="num">Situación ${i+1} de ${ids.length} · ${TIPOS[s.tipo].nombre}</div><h3>${s.t}</h3><div class="ej">${s.ej}</div>`;
+    h += paso2('¿Cada cuánto te pasa esto?', 'Piensa en un mes normal.', FREC, 'frec', id);
+    let listo = false;
+    if(f.frec!=null){
+      if(!uno) h += paso2(s.tipo==='compromiso' ? '¿Con quién te comprometiste?' : (s.callar ? '¿A quién no se lo dijiste?' : '¿A quién le dijiste que sí?'), '', QUIEN.map(([k,t])=>[t,k]), 'quien', id);
+      if(uno || f.quien) h += paso2(
+        uno ? '¿Cuánto tiempo se te va cada vez?' : (s.gratis ? '¿Cuánto tiempo de trabajo regalas cada vez?' : '¿Cuánto tiempo te toma cada vez?'),
+        uno ? 'Solo el tiempo que dura: el rato en el teléfono, el trabajo de más, la serie.' : (s.callar ? 'Solo lo que duró el momento: la conversación, la reunión, la comida.' : 'Solo lo que dura la situación misma: el favor, el evento, el mensaje.'),
+        SIT, 'sit', id);
+      if(f.sit!=null) h += paso2('¿Cuánto tiempo pasas pensando en eso, antes y después?', 'Por ejemplo, el rato en que le das vueltas a cómo decir que no, o lo que te quedas pensando después en la ducha o en la cama. Si dudas entre dos opciones, elige la menor.', VUE, 'vue', id);
+      if(f.vue!=null && s.plata) h += paso2(
+        s.gratis ? '¿Además del tiempo, pierdes plata?' : '¿Te cuesta plata cada vez?',
+        s.gratis ? 'Por ejemplo, el descuento que hiciste o algo que pagaste tú. Tu tiempo ya lo contamos arriba.' : 'Por ejemplo, un regalo, una cuota o la bencina. Solo la plata, porque el tiempo ya lo contamos arriba.',
+        PLATA, 'plata', id);
+      listo = f.vue!=null && (!s.plata || f.plata!=null);
+    }
+    if(listo){
+      const set = uno ? FRASES_UNO : FRASES;
+      h += `<div class="paso"><div class="q">${s.frase}</div><div class="tip">Elige la frase que más se parezca a lo que pensaste en ese momento, aunque no sea exacta.</div>
+        <div class="chips frases">${mezclar(TERMITAS_ID,'f'+id).map(t=>`<button class="chip ${f.frase===t?'sel':''}" onclick='resp("${id}","frase","${t}")'>${set[t]}</button>`).join('')}</div></div>`;
+    }
+    if(f.frase) h += `<button class="btn oro" style="margin-top:18px" onclick="siguiente()">${i<ids.length-1?'Siguiente situación':'Seguir'}</button>`;
+    return h + `</div></div>`;
+  },
+  aha1: ()=>`<div class="eyebrow">Tu sí más caro</div><h2>De todas las situaciones que marcaste, ¿cuál es la que <em>más te cuesta?</em></h2>
+    <p class="chico">Puede ser la que más tiempo te quita o la que más te pesa. Elige según lo que sientas.</p>
+    <div class="ops">${filasIds().map(id=>{ const s=SIT_POR_ID[id];
+      return `<button class="op ${S.dura===id?'sel':''}" onclick="S.dura='${id}';siguiente()"><span class="ic">${TIPOS[s.tipo].ic}</span><span>${s.t}<small>Te quita ${fmtHa(horasFila(S.filas[id]))} horas al año</small></span></button>`; }).join('')}</div>`,
+  aha2: ()=>{
+    asegurarDura(); const s = SIT_POR_ID[S.dura], uno = s.tipo==='uno';
+    const titulo = uno ? `Cuando ${s.momento}, ¿cuánto te demoras en hacerles caso?`
+      : (s.tipo==='compromiso' ? 'Cuando te proponen este compromiso, ¿cuánto te demoras en aceptarlo?' : 'Cuando alguien te pide esto, ¿cuánto te demoras en decir que sí?');
+    const ayuda = uno ? 'Habías decidido no hacerlo. Piensa en cuánto tiempo pasa entre que aparecen las ganas y terminas haciéndolo igual.'
+      : 'Piensa en cuánto tiempo pasa entre que te lo piden y respondes que sí.';
+    return `<div class="eyebrow">Tu situación más cara: ${s.t.toLowerCase()}</div><h2>${titulo}</h2>
+      <p class="chico">${ayuda} Si es al instante, marca al instante: no dice nada malo de ti, solo muestra qué tan automático se volvió.</p>
+      <div class="ops">${(uno?DEMORA_UNO:DEMORA).map(([k,t,sm])=>`<button class="op ${S.decide===k?'sel':''}" onclick="S.decide='${k}';siguiente()"><span>${t}<small>${sm}</small></span></button>`).join('')}</div>`;
+  },
+  cuerpo: ()=>`<div class="eyebrow">Una señal en el cuerpo</div><h2>Justo antes de ${esUno()?'ceder':'decir ese sí'}, ¿sientes algo en alguna <em>parte del cuerpo?</em></h2>
+    <p class="chico">Por ejemplo, el estómago apretado o la mandíbula tensa. Cierra los ojos un momento, vuelve a esa situación y revisa tu cuerpo de arriba abajo.</p>
+    <div class="ops dos">${CUERPO.map(([k,t])=>`<button class="op ${S.cuerpo===k?'sel':''}" onclick="S.cuerpo='${k}';siguiente()"><span>${t}</span></button>`).join('')}</div>`,
+  aha3: ()=>{
+    asegurarDura(); const f = S.filas[S.dura], h = fmtHa(horasFila(f));
+    const dec = {instante:'un instante', segundos:'unos segundos', rato:'un rato', dias:'varios días'}[S.decide];
+    const dias = S.decide==='dias', parte = CUERPO.find(c=>c[0]===S.cuerpo), uno = esUno();
+    const v = uno ? 'ceder' : 'decir que sí', vSi = uno ? 'ceder' : 'ese sí';
+    const expl = {
+      instante:`Cuando ${uno?'cedes':'dices que sí'} tan rápido, no alcanzas a decidir: respondes por costumbre. En algún momento de tu vida, decir que sí fue lo inteligente y te sirvió. El problema es que esa respuesta sigue funcionando sola, aunque hoy ya no la necesites. Te toma un segundo, y te cuesta <b>${h} horas al año</b>.`,
+      segundos:`Dudas unos segundos antes de ${v}. Esa duda es tu no, tratando de salir. Cuando no la escuchas, te cuesta <b>${h} horas al año</b>.`,
+      rato:`Te resistes un rato y aun así terminas ${uno?'cediendo':'diciendo que sí'}. Ese rato también es parte del costo: en total, te cuesta <b>${h} horas al año</b>.`,
+      dias:`Esto lo pagas dos veces. Primero, con los días que pasas ${uno?'postergando y culpándote':'pensando cómo librarte'}. Después, con el tiempo que le dedicas cuando ${uno?'cedes':'dices que sí'}. En total, <b>${h} horas al año</b>.`
+    }[S.decide];
+    const aviso = S.cuerpo && S.cuerpo!=='nada'
+      ? `<b>Tu señal está ${parte[2]}.</b> Aparece justo antes de ${v}. Si aprendes a notarla, vas a tener unos segundos para pensar antes de responder, y en esos segundos cabe un no.`
+      : `<b>No notaste nada, y está bien.</b> La señal existe igual. Esta semana, cada vez que ${uno?'cedas':'digas que sí sin querer'}, fíjate si algo se tensa: el estómago, la mandíbula o los hombros.`;
+    return `<div class="aha"><div class="eyebrow">${dias ? 'Lo pagas dos veces' : 'Mira la diferencia'}</div>
+      <div class="chico">${dias ? `Antes de ${v}, pasan` : `Te demoras en ${v}`}</div><div class="grande">${dec}</div>
+      <div class="vs">y ${vSi} te cuesta</div>
+      <div class="grande" style="color:var(--gold)">${h} horas al año</div>
+      <div class="expl">${expl}</div>
+      <div class="expl">${aviso}</div>
+      <button class="btn oro" onclick="siguiente()">Seguir</button></div>`;
+  },
+  especies: ()=>`<div class="eyebrow">Parte 2 · Qué termita es la tuya</div>
+      <h2>Ahora vamos a ver qué tipo de termita es <em>la tuya.</em></h2>
+      <p class="lead">Cada termita representa una forma distinta de decir que sí cuando querías decir que no. Y las cinco son especies reales: en el mundo existen casi 3.000 especies de termitas y la mayoría no le hace daño a nadie, pero estas cinco sí, cada una a su manera.</p>
+      <div class="galeria">${TERMITAS_ID.map(t=>`<div class="g"><img src="${svgURL(termitaSVG(t))}" alt=""><div><b>${TERMITAS[t].nombre}</b><span>${TERMITAS[t].gancho}</span><em>En una persona: ${TERMITAS[t].enPersona.charAt(0).toLowerCase()+TERMITAS[t].enPersona.slice(1)}</em></div></div>`).join('')}</div>
+      <p class="chico">Son ocho preguntas. Responde lo que harías de verdad, no lo que te gustaría hacer. Si en esa situación tú dirías que no, también puedes elegirlo.</p>
+      <button class="btn oro" onclick="siguiente()">Empezar las preguntas</button>`,
+  pregunta: id=>{
+    const q = PREGUNTAS.find(p=>p.id===id), n = PREGUNTAS.indexOf(q)+1;
+    return `<div class="eyebrow">Parte 2 · Pregunta ${n} de 8</div><h2 style="font-size:clamp(25px,6.6vw,33px)">${q.t}</h2>
+      <div class="ops">${mezclar([...TERMITAS_ID,'no'],id).map(t=>`<button class="op ${S.arq[id]===t?'sel':''}" onclick="S.arq['${id}']='${t}';siguiente()"><span>${q.o[t]}</span></button>`).join('')}</div>`;
+  },
+  calcula: ()=>{
+    const g = calcularGasto(S);
+    const filas = g.F.length ? [
+      ['Situaciones que respondiste', g.F.length],
+      ['Horas que te quitan en un año, contando el tiempo que pasas pensando en ellas', fmtHa(g.horasAno)+' h'],
+      ['× lo que vale tu hora ('+fmt(S.V)+')', fmt(g.C)],
+      ['+ la plata que gastaste en ellas', fmt(g.D)],
+    ] : [['Situaciones que respondiste','0']];
+    const nResp = Object.keys(S.arq).length + g.F.filter(f=>f.frase).length;
+    return `<div class="aha"><div class="eyebrow">Tu cálculo</div><h2>Así se calcula tu gasto termita.</h2>
+      <div class="expl" id="cuenta">${filas.map((f,i)=>`<div class="fila-c" style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;opacity:0;transition:opacity .4s ${i*0.55}s"><span>${f[0]}</span><b style="white-space:nowrap">${f[1]}</b></div>`).join('')}
+      <div class="fila-c" style="padding-top:12px;margin-top:8px;border-top:1px solid rgba(251,248,242,.15);opacity:0;transition:opacity .4s ${filas.length*0.55}s;color:var(--mutd)">Cada situación se multiplica por las veces que te pasa en un año. Ahora estamos buscando tu termita en tus ${nResp} respuestas…</div></div></div>`;
+  },
+  resultado: ()=>{
+    const g = calcularGasto(S), r = resultadoTermita(S);
+    S.res = {g, r};
+    return r.sana ? vistaSana(g, r) : vistaTermita(g, r);
+  }
+};
+
+function paso2(q, tip, ops, campo, id){
+  const f = S.filas[id];
+  return `<div class="paso"><div class="q">${q}</div>${tip?`<div class="tip">${tip}</div>`:''}
+    <div class="chips">${ops.map(([t,v])=>`<button class="chip ${f[campo]===v?'sel':''}" onclick='resp("${id}","${campo}",${JSON.stringify(v)})'>${t}</button>`).join('')}</div></div>`;
+}
+
+// ---------- RESULTADO ----------
+function nivelId(g){ return g.F.length ? g.nivel.id : 'sin'; }
+function refDM(r, g){ return `https://ig.me/m/${CONFIG.igHandle}?ref=${CONFIG.refName}--${r.sana?'sana':r.principal}-${nivelId(g)}`; }
+const deRasgo = T => T.rasgo.startsWith('el ') ? 'del '+T.rasgo.slice(3) : 'de '+T.rasgo;
+function razones(r){
+  const t = r.principal, T = TERMITAS[t], out = [];
+  const nq = r.enPreguntas[t];
+  if(nq) out.push(`De las ocho preguntas, en <b>${nq}</b> elegiste la respuesta ${deRasgo(T)}.`);
+  if(S.arq.q2===t) out.push(`En la pregunta que más distingue a las termitas (qué pasa con lo que te tragaste), elegiste su respuesta.`);
+  const nf = r.enFrases[t];
+  if(nf) out.push(`En <b>${nf} de tus ${r.nFrases}</b> situaciones, lo que te dijiste por dentro para aceptar es lo típico ${deRasgo(T)}.`);
+  if(r.datos.id===t){
+    const v = r.datos.v;
+    out.push({
+      sub:`Del tiempo que te cuestan tus síes, el <b>${Math.round(v.sub*100)}%</b> se va en pensar en ellos, no en hacerlos.`,
+      bell:`Marcaste que algo te molestó y no lo dijiste${v.bell ? `, y pasas unas <b>${fmtH(v.bell)} horas por semana</b> pensando en eso` : ''}.`,
+      muebles:`De las horas que les das a otras personas, el <b>${Math.round(v.muebles*100)}%</b> son para tu pareja o tu familia.`,
+      formosa:`Marcaste <b>${v.formosa}</b> situaciones distintas en un solo mes.`,
+      gigante: v.gigante >= 0.05 ? `El <b>${Math.round(v.gigante*100)}%</b> de tu gasto es plata, no tiempo.` : `Marcaste que trabajaste gratis o hiciste un descuento que nadie te pidió.`
+    }[t]);
+  }
+  if(r.empate) out.push(`Quedó muy pareja con otra termita, y la definió tu respuesta sobre qué pasa con lo que te tragaste.`);
+  if(r.secundario) out.push(`Muy cerca viene ${TERMITAS[r.secundario].rasgo}, por eso aparece como una segunda termita.`);
+  if(!out.length) out.push('Fue la termita que más se repitió en tus respuestas.');
+  return out;
+}
+function mezclaHTML(r){
+  const total = Object.values(r.mezcla).reduce((a,b)=>a+b,0) || 1;
+  return `<div class="et" style="margin-top:18px">Cuánto se parece tu forma de decir que sí a cada termita</div>
+    <div class="mezcla">${[...TERMITAS_ID].sort((a,b)=>r.mezcla[b]-r.mezcla[a]).map(t=>`<div class="f ${t===r.principal?'gana':''}"><span>${TERMITAS[t].etiqueta}</span><span class="b"><i style="--w:${Math.round(r.mezcla[t]/total*100)}%"></i></span><span>${Math.round(r.mezcla[t]/total*100)}%</span></div>`).join('')}</div>`;
+}
+function especieHTML(T){
+  return `<div class="especie">
+      <div><div class="et">Dónde vive</div><p>${T.donde}</p></div>
+      <div><div class="et">Cómo daña una casa</div><p>${T.ataque}</p></div>
+      <div><div class="et">Qué tan peligrosa es para una casa</div>
+        <div class="peligro">${[1,2,3,4,5].map(i=>`<i class="${i<=T.peligro?'on':''}"></i>`).join('')}<b>${T.peligroTxt}</b></div>
+        <small>Es una escala del 1 al 5 que hicimos para este test, según el daño que cada especie le hace a una casa. Mide a la especie, no a ti: cuánto te afecta a ti lo muestra el nivel de plaga, más abajo.</small></div>
+    </div>
+    <div class="parecido"><b>Qué tiene que ver contigo</b>${T.parecido}</div>`;
+}
+function disclaimerHTML(g, r){
+  return `<p class="pie">Este test es una herramienta de autoconocimiento, no una evaluación clínica. Si lo que estás viviendo es más pesado que esto, llama al *4141 (gratis, todos los días, a toda hora).<br>Jennifer Vergara · psicóloga clínica · @${CONFIG.igHandle}</p>
+    ${CONFIG.dev ? '' : '<!--'}<details class="dev"><summary>Ver el cálculo (solo para revisar el borrador)</summary><pre>${JSON.stringify({horas_ano:Math.round(g.horasAno), horas_semana:+g.Hw.toFixed(1), valor_hora:Math.round(S.V), tiempo:Math.round(g.C), dinero:g.D, total:g.T, nivel:nivelId(g), termita:r.principal, segunda:r.secundario, sana:r.sana, respuestas_no:r.noCount, empate:r.empate, datos:r.datos.id, frase:r.frase, mezcla:Object.fromEntries(Object.entries(r.mezcla).map(([k,v])=>[k,+v.toFixed(1)])), ref:refDM(r,g)}, null, 2)}</pre></details>${CONFIG.dev ? '' : '-->'}`;
+}
+function vistaTermita(g, r){
+  const T = TERMITAS[r.principal], hay = g.F.length > 0;
+  const ni = NIVELES.findIndex(n=>n.id===g.nivel.id);
+  const tFrase = (r.frase||'').split(':')[1];
+  const deQuien = tFrase===r.principal ? 'Es la frase típica de tu termita.' : `Es la frase típica ${deRasgo(TERMITAS[tFrase])}${tFrase===r.secundario?', tu segunda termita':''}.`;
+  const filaFrase = SIT_POR_ID[(g.F.find(f=>f.set+':'+f.frase===r.frase)||{}).id];
+  const fraseNota = r.vecesFrase>1 ? `Te la dijiste en ${r.vecesFrase} de tus ${r.nFrases} situaciones. ${deQuien}`
+    : (r.vecesFrase===1 && filaFrase ? `La elegiste en la situación «${filaFrase.t}». ${deQuien}` : `En los próximos siete días, fíjate cuántas veces te la dices.`);
+  asegurarDura();
+  const dura = hay && S.dura ? S.dura : null;
+  let cadena = '';
+  if(dura){
+    const s = SIT_POR_ID[dura], f = S.filas[dura], uno = s.tipo==='uno', tf = f.frase;
+    const conducta = uno ? 'Te dijiste que sí y seguiste.' : (s.callar ? 'Te lo guardaste.' : 'Dijiste que sí.');
+    cadena = `<div class="bloque"><div class="eyebrow">Lo que pasa por dentro</div><h3>Así funciona tu termita, paso a paso.</h3>
+      <p>La mayoría de las personas sabe cómo decir que no. Lo que las frena es lo que se dicen por dentro justo antes de responder. Para mostrártelo, usamos la situación que elegiste como la que más te cuesta: <b>${s.t.toLowerCase()}</b>.</p>
+      <div class="cadena">
+        <div class="eslabon"><span class="n">1</span><div><div class="et">Lo que pasa</div><div class="tx">${s.t}${uno?'':`, con ${QUIEN_TU[f.quien]}`}.</div></div></div>
+        <div class="eslabon"><span class="n">2</span><div><div class="et">Lo que piensas</div><div class="tx">“${(uno?FRASES_UNO:FRASES)[tf]}”</div></div></div>
+        <div class="eslabon"><span class="n">3</span><div><div class="et">Lo que sientes</div><div class="tx">${uno ? TERMITAS[tf].emocionUno : TERMITAS[tf].emocion}</div></div></div>
+        <div class="eslabon"><span class="n">4</span><div><div class="et">Lo que haces</div><div class="tx">${conducta}${S.decide==='instante'?' Sin pensarlo.':''}</div></div></div>
+        <div class="eslabon"><span class="n">5</span><div><div class="et">El alivio del momento</div><div class="tx">${uno ? 'Desaparece la incomodidad de parar.' : 'Baja la tensión del momento.'}</div></div></div>
+        <div class="eslabon costo"><span class="n">6</span><div><div class="et">Lo que te cuesta</div><div class="tx">${fmtHa(horasFila(f))} horas al año${f.plata?` y ${fmt(f.frec*f.plata)}`:''}.</div></div></div>
+      </div>
+      <div class="vuelta"><span>↻</span><span>El alivio del paso 5 es lo que hace que vuelvas a decir que sí la próxima vez. Tu cerebro aprende que aceptar te quita la incomodidad del momento, aunque después te cueste horas. En psicología, esto se llama <b>reforzamiento negativo</b>.</span></div>
+    </div>`;
+  }
+  const parte = CUERPO.find(c=>c[0]===S.cuerpo);
+  const aviso = S.cuerpo ? `<div class="noes">${S.cuerpo!=='nada'
+      ? `<b>Tu señal está ${parte[2]}.</b> Aparece justo antes de ${esUno()?'ceder':'decir que sí'}. Esta semana no tienes que decir que no a nada: solo cuenta cuántas veces aparece esa señal. Cuando empiezas a contarla, empiezas a verla venir, y lo que ves venir lo puedes interrumpir.`
+      : `<b>Todavía no notas una señal en el cuerpo.</b> Esta semana, cada vez que digas que sí sin querer, fíjate si algo se tensa: el estómago, la mandíbula o los hombros. No tienes que decir que no a nada: solo fijarte.`}</div>` : '';
+  return `
+    <div class="tarot">
+      <div class="eyebrow">${S.nombre ? esc(S.nombre)+', esta es tu frase' : 'Tu frase'}</div>
+      <div class="chico">${r.nFrases ? 'La frase que más te dices por dentro para decir que sí es:' : 'La frase típica de tu termita es:'}</div>
+      <div class="frase">${textoFrase(r.frase)}</div>
+      <div class="chico">${fraseNota}</div>
+    </div>
+    <div class="sep"></div>
+    ${hay ? `<div class="eyebrow" style="text-align:center">Si nada cambia, este año tu gasto termita será de</div>
+      <div class="cifra" id="cifra">$0</div>
+      <div class="sub-cifra">Son ${fmtHa(g.horasAno)} horas al año, unas ${Math.round(g.horasAno/8.4)} jornadas completas de trabajo.</div>
+      <div class="sub-cifra" style="font-size:13px;margin-top:6px">Solo contamos lo que marcaste, y cuando dudaste elegiste la opción más baja. Por eso es un número conservador.</div>` :
+      `<div class="eyebrow" style="text-align:center">Tu número</div><div class="sub-cifra">No marcaste situaciones, así que no podemos calcular cuánto te cuesta. Tu termita sale de las ocho preguntas. Si quieres tu número, haz el test de nuevo con tu calendario y tu WhatsApp abiertos.</div>`}
+    <img class="termi" alt="${T.nombre}" src="${svgURL(termitaSVG(r.principal))}">
+    <div class="ficha">
+      <div class="eyebrow" style="margin-top:0;color:var(--caramel)">Tu termita es</div>
+      <div class="nombre">${T.nombre}</div>
+      <div class="cient">${T.cient}</div>
+      <span class="real">Especie real</span>${r.secundario?`<span class="brote">con rasgos ${deRasgo(TERMITAS[r.secundario])}</span>`:''}
+      <p>${T.txt}</p>
+      ${especieHTML(T)}
+      ${mezclaHTML(r)}
+    </div>
+    <div class="bloque"><div class="eyebrow">Por qué te salió esta termita</div><h3>Las respuestas que la mostraron</h3>
+      <ul class="razones">${razones(r).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    ${cadena}
+    ${aviso}
+    <div class="bloque"><div class="eyebrow">Tu patrón, explicado simple</div><h3>Cómo funciona ${T.rasgo}</h3>
+      <div class="lectura">
+        <div><div class="et">Lo que haces con los demás</div><div class="tx">${T.conducta}</div></div>
+        ${g.F.some(f=>f.set==='uno') ? `<div><div class="et">Lo que te haces a ti</div><div class="tx">${T.conductaUno}</div></div>` : ''}
+        <div><div class="et">El error de pensamiento</div><div class="tx"><b>${T.distorsion[0]}.</b> ${T.distorsion[1]}</div></div>
+        <div><div class="et">Lo que hace que se repita</div><div class="tx"><b>${T.mecanismo[0]}.</b> ${T.mecanismo[1]}</div></div>
+        <div><div class="et">Tu fortaleza</div><div class="tx">${T.fort}</div></div>
+        <div><div class="et">Lo que no estás viendo</div><div class="tx">${T.ciego}</div></div>
+      </div>
+      ${hay ? `<div class="nivel" style="margin-top:18px"><b>Nivel de plaga: ${NIVEL_TXT[g.nivel.id]}</b>
+        <div class="chico" style="margin-top:2px">Muestra cuántas horas a la semana te quitan, en promedio, los síes que marcaste.</div>
+        <div class="barra">${NIVELES.map((n,i)=>`<i class="${i<=ni?'on':''} ${i===ni?'top':''}"></i>`).join('')}</div>
+        <div class="etq">${NIVELES.map(n=>`<span>${NIVEL_TXT[n.id]}<br>${NIVEL_RANGO[n.id]}</span>`).join('')}</div></div>
+      <div class="noes"><b>Lo que este número no es.</b> No es una cuenta que tengas que pagar ni un reproche. Tampoco significa que tengas que decir que no a todo: hay síes que valen cada hora. Ahora que sabes cuánto te cuestan los otros, puedes elegir cuáles mantener.</div>` : ''}
+    </div>
+    <div class="cta">
+      <div class="eyebrow" style="margin-top:0">El siguiente paso</div>
+      <h3>Recibe tu primer no, pensado para tu termita.</h3>
+      <div class="bloq"><span>🔒</span>Cuál es el primer no que te conviene practicar si tu termita es ${T.rasgo}</div>
+      <div class="bloq"><span>🔒</span>Qué responder cuando te insistan, o cuando seas tú quien insiste</div>
+      <div class="bloq"><span>🔒</span>Fer lee tu resultado y te responde personalmente</div>
+      <a class="btn oro" href="${refDM(r,g)}" onclick="enviar('dm',{t:'${r.principal}',n:'${nivelId(g)}'})">Recibirlo por mensaje</a>
+      <div class="planb">Al tocar el botón se abre un chat con Fer en Instagram. Solo le llega tu tipo de termita y tu nivel, nada más. Si estás en el computador, escríbele <b>${CONFIG.palabraClave}</b> a @${CONFIG.igHandle}.</div>
+    </div>
+    <div class="compartir">
+      <div class="eyebrow">Compártelo en tus historias</div>
+      ${hay?`<label class="toggle"><input type="checkbox" id="conPlata" onchange="tarjeta()"> Mostrar el monto en pesos</label>`:''}
+      <img class="preview" id="preview" alt="Tarjeta para historias">
+      <button class="btn linea" onclick="compartir()">Compartir en historias</button>
+    </div>
+    <button class="btn fantasma" onclick="reiniciar()">Hacer el test de nuevo</button>
+    ${disclaimerHTML(g, r)}`;
+}
+function vistaSana(g, r){
+  const T = r.principal ? TERMITAS[r.principal] : null;
+  return `
+    <div class="tarot">
+      <div class="eyebrow">${S.nombre ? esc(S.nombre)+', este es tu resultado' : 'Tu resultado'}</div>
+      <div class="frase sana">Tu madera está sana.</div>
+      <div class="chico">En casi todas las preguntas elegiste decir que no${g.F.length ? `, y las situaciones que marcaste suman ${fmtHa(g.horasAno)} horas al año` : ', y no marcaste situaciones en las listas'}. Eso significa que, cuando no quieres hacer algo, lo dices.</div>
+    </div>
+    <img class="termi" alt="Termita saludando" src="${svgURL(termitaSVG('saludo',{saludo:true}))}">
+    ${T ? `<div class="ficha">
+      <div class="eyebrow" style="margin-top:0;color:var(--caramel)">La termita que más se parece a ti</div>
+      <div class="nombre">${T.nombre}</div>
+      <div class="cient">${T.cient}</div>
+      <span class="real">Especie real</span>
+      <p>Hoy no tienes una plaga. Pero si algún día entra una termita, lo más probable es que sea esta. Se vería así: ${T.conducta.charAt(0).toLowerCase()+T.conducta.slice(1)}</p>
+      ${especieHTML(T)}
+    </div>` : ''}
+    <div class="noes"><b>Las termitas no avisan cuando llegan.</b> Un cambio de casa, un trabajo nuevo o una época más cargada pueden cambiar este resultado. Si en unos meses sientes que tu semana está más pesada, vuelve a hacer el test.</div>
+    <div class="cta">
+      <div class="eyebrow" style="margin-top:0">Para alguien más</div>
+      <h3>¿Conoces a alguien que siempre dice que sí?</h3>
+      <button class="btn oro" onclick="compartirLink()">Mándale el test</button>
+      <div class="planb" id="copiado">¿Igual quieres conversar con Fer? Escríbele <b>${CONFIG.palabraClave}</b> a @${CONFIG.igHandle}.</div>
+    </div>
+    <div class="compartir">
+      <div class="eyebrow">Compártelo en tus historias</div>
+      <img class="preview" id="preview" alt="Tarjeta para historias">
+      <button class="btn linea" onclick="compartir()">Compartir en historias</button>
+    </div>
+    <button class="btn fantasma" onclick="reiniciar()">Hacer el test de nuevo</button>
+    ${disclaimerHTML(g, r)}`;
+}
+
+function noSaber(){ vib(); S.enNoSaber = true; $('#stage').innerHTML = `<section class="screen">${VISTAS.nosaber()}</section>`; $('#top').style.visibility='visible'; $('#atras').style.visibility='visible'; }
+function ponHora(v){
+  if(!v || v<1000){ const i=$('#otroMonto'); if(i){ i.focus(); i.style.borderColor='#E9B44C'; } return; }
+  S.V = S.ruta==='indep' ? v : v/CONFIG.divisorMensual;
+  siguiente();
+}
+function marcaSit(id){
+  vib(); S.marcas[id] = !S.marcas[id];
+  if(!S.marcas[id]){ delete S.marcas[id]; if(S.elegidas) S.elegidas = S.elegidas.filter(x=>x!==id); }
+  render(true);
+}
+function revisarListas(){ S.vioRescate = true; irA('lista:persona'); }
+function sinNada(){ S.vioRescate = true; ir(paso); }   // la pantalla de rescate sale de la lista, así que el mismo número ya es la siguiente
+function eligeFila(id){
+  vib(); const el = S.elegidas || [];
+  if(el.includes(id)) S.elegidas = el.filter(x=>x!==id);
+  else if(el.length < MAX_FILAS) S.elegidas = [...el, id];
+  else { const b=document.querySelector('.btn.oro'); if(b){ b.textContent='Ya elegiste '+MAX_FILAS+': quita una para cambiarla'; } return; }
+  S.elegidas = SITUACIONES.map(s=>s.id).filter(x=>S.elegidas.includes(x));
+  render(true);
+}
+function asegurarDura(){ const f = filasIds(); if(!f.includes(S.dura)) S.dura = f.length===1 ? f[0] : ([...f].sort((a,b)=>horasFila(S.filas[b]||{})-horasFila(S.filas[a]||{}))[0] || null); }
+function resp(id,campo,v){
+  vib(); const f = S.filas[id];
+  const antes = calcularGasto(S).horasAno;
+  f[campo] = v;
+  render(true); scrollAbajo();
+  const despues = calcularGasto(S).horasAno;
+  if(despues>antes+0.5){ const m=document.createElement('div'); m.className='mas'; m.textContent='+'+fmtHa(despues-antes)+' h al año'; document.body.appendChild(m); setTimeout(()=>m.remove(),1200); }
+}
+function scrollAbajo(){ setTimeout(()=>{ const p=[...document.querySelectorAll('.paso, .escena .btn.oro')].pop(); if(p) p.scrollIntoView({behavior:'smooth',block:'center'}); }, 60); }
+function reiniciar(){ S = nuevoEstado(); ir(0); }
+function animaCalculo(){
+  requestAnimationFrame(()=>document.querySelectorAll('.fila-c').forEach(f=>f.style.opacity=1));
+  const n = document.querySelectorAll('.fila-c').length;
+  timerCalculo = setTimeout(()=>ir(paso+1), n*550 + 1800);
+}
+function animaResultado(){
+  const {g, r} = S.res; const el = $('#cifra');
+  if(el){ const dur = 1600, t0 = performance.now();
+    const tick = now=>{ const p = Math.min(1,(now-t0)/dur), e = 1-Math.pow(1-p,3); el.textContent = fmt(g.T*e); if(p<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); setTimeout(()=>{ el.textContent = fmt(g.T); }, dur+150); }
+  requestAnimationFrame(()=>document.querySelectorAll('.mezcla i').forEach(i=>i.style.width=i.style.getPropertyValue('--w')));
+  tarjeta();
+  const tipos = {persona:0, compromiso:0, uno:0}; idsMarcados().forEach(id=>tipos[SIT_POR_ID[id].tipo]++);
+  enviar('termino', {});
+}
+async function compartirLink(){
+  vib(); const url = location.href.split('#')[0];
+  try{ if(navigator.share){ await navigator.share({title:'¿Qué termita te está comiendo?', url}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(url); $('#copiado').textContent = 'Link copiado. Pégalo donde quieras.'; }catch(e){}
+}
+
+// ---------- TARJETA PARA HISTORIAS ----------
+async function tarjeta(){
+  const {g, r} = S.res, T = r.principal ? TERMITAS[r.principal] : null;
+  const conPlata = $('#conPlata') && $('#conPlata').checked;
+  const cv = document.createElement('canvas'); cv.width=1080; cv.height=1920; const x = cv.getContext('2d');
+  try{ await document.fonts.ready; }catch(e){}
+  x.fillStyle='#101A1B'; x.fillRect(0,0,1080,1920);
+  const gr = x.createRadialGradient(540,700,50,540,700,700); gr.addColorStop(0,'rgba(233,180,76,.22)'); gr.addColorStop(1,'rgba(233,180,76,0)'); x.fillStyle=gr; x.fillRect(0,0,1080,1920);
+  x.textAlign='center';
+  x.fillStyle='#E9B44C'; x.font='700 36px Figtree, sans-serif'; x.fillText('TEST DEL GASTO TERMITA', 540, 170);
+  x.fillStyle='#FBF8F2'; x.font='800 88px "Bricolage Grotesque", Georgia, serif';
+  if(r.sana){ x.fillText('Mi madera', 540, 290); x.fillStyle='#E9B44C'; x.fillText('está sana', 540, 395); }
+  else { x.fillText('Me salió', 540, 290); x.fillStyle='#E9B44C'; x.fillText(T.nombre, 540, 395); }
+  const img = new Image(); img.src = svgURL(r.sana ? termitaSVG('saludo',{saludo:true}) : termitaSVG(r.principal));
+  await new Promise(res=>{ img.onload=res; img.onerror=res; });
+  x.drawImage(img, 320, 450, 440, 554);
+  let y = 1250;
+  if(!r.sana){
+    x.fillStyle='#9AA6A2'; x.font='italic 400 38px Figtree, sans-serif'; x.fillText(T.cient, 540, 1060);
+    x.fillStyle='#FBF8F2'; x.font='700 40px Figtree, sans-serif'; x.fillText('Mi frase:', 540, 1170);
+    x.fillStyle='#E9B44C'; x.font='800 60px "Bricolage Grotesque", Georgia, serif';
+    const palabras = ('“'+textoFrase(r.frase)+'”').split(' '); let linea=''; const lineas=[];
+    palabras.forEach(p=>{ const prueba = linea ? linea+' '+p : p; if(x.measureText(prueba).width>880){ lineas.push(linea); linea=p; } else linea=prueba; }); lineas.push(linea);
+    lineas.forEach(l=>{ x.fillText(l, 540, y); y+=72; });
+    if(g.F.length){ x.fillStyle='#FBF8F2'; x.font='600 40px Figtree, sans-serif';
+      x.fillText(conPlata ? 'Me va a costar '+fmt(g.T)+' este año' : 'Se come '+fmtHa(g.horasAno)+' horas de mi año', 540, y+50); }
+  } else {
+    x.fillStyle='#FBF8F2'; x.font='600 44px Figtree, sans-serif'; x.fillText('Cuando no quiero, lo digo.', 540, 1160);
+  }
+  x.fillStyle='#E9B44C'; x.beginPath(); x.roundRect(220,1690,640,100,50); x.fill();
+  x.fillStyle='#101A1B'; let fz=40; do{ x.font='700 '+fz+'px Figtree, sans-serif'; fz-=2; }while(x.measureText('¿Y la tuya? '+CONFIG.linkTest).width>560 && fz>22); x.fillText('¿Y la tuya? '+CONFIG.linkTest, 540, 1754);
+  x.fillStyle='#9AA6A2'; x.font='400 32px Figtree, sans-serif'; x.fillText('@'+CONFIG.igHandle, 540, 1865);
+  S.tarjeta = cv; const p = $('#preview'); if(p) p.src = cv.toDataURL('image/png');
+}
+async function compartir(){
+  vib(); if(!S.tarjeta) await tarjeta();
+  S.tarjeta.toBlob(async b=>{
+    const f = new File([b],'mi-termita.png',{type:'image/png'});
+    try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Mi termita'}); enviar('compartir',{}); return; } }catch(e){ return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download='mi-termita.png'; a.click(); enviar('descarga',{});
+  },'image/png');
+}
+
+// ---------- DATOS A GOOGLE SHEETS (Apps Script) ----------
+// Solo con permiso. Nunca se envía el ingreso ni el valor de la hora.
+function guardaDatos(){
+  const nombre = $('#nombre').value.trim(), tel = $('#telefono').value.trim(), acepto = $('#acepto').checked;
+  const digitos = tel.replace(/\D/g,'');
+  const err = !nombre || nombre.length<2 ? 'Escribe tu nombre.' : (digitos.length<8 ? 'Escribe tu teléfono, con el código de país si no es de Chile.' : (!acepto ? 'Para seguir, marca la casilla de permiso.' : ''));
+  if(err){ $('#errDatos').textContent = err; return; }
+  S.nombre = nombre; S.acepto = acepto;
+  S.telefono = tel.startsWith('+') ? '+'+digitos : (digitos.length===9 && digitos[0]==='9' ? '+56'+digitos : (digitos.startsWith('56') ? '+'+digitos : digitos));
+  if(!S.sesion) S.sesion = Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  enviar('inicio', {});
+  siguiente();
+}
+function datosResultado(){
+  const {g, r} = S.res; const tipos = {persona:0, compromiso:0, uno:0};
+  idsMarcados().forEach(id=>tipos[SIT_POR_ID[id].tipo]++);
+  return {termita: r.principal ? TERMITAS[r.principal].nombre : '', segunda: r.secundario ? TERMITAS[r.secundario].nombre : '', sana: r.sana ? 'sí' : 'no',
+    nivel: g.F.length ? NIVEL_TXT[g.nivel.id] : 'sin situaciones', horas_ano: Math.round(g.horasAno), gasto_total: g.T, plata: g.D, ...tipos,
+    situaciones: idsMarcados().map(id=>SIT_POR_ID[id].t).join(' | '), frase: textoFrase(r.frase), demora: ((DEMORA.find(d=>d[0]===S.decide)||[])[1])||'', senal: ((CUERPO.find(c=>c[0]===S.cuerpo)||[])[1])||'', respuestas_no: r.noCount};
+}
+function enviar(evento, extra){
+  if(evento==='pantalla' || evento==='resultado') return;      // el resultado se manda completo desde animaResultado
+  if(!CONFIG.sheetEndpoint || !S.acepto) return;
+  const datos = {sesion:S.sesion, etapa:evento, nombre:S.nombre, telefono:S.telefono, ...(evento!=='inicio' && S.res ? datosResultado() : {})};
+  try{ fetch(CONFIG.sheetEndpoint, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)}); }catch(e){}
+}
+
+render();
+
+</script>
+</body>
+</html>
