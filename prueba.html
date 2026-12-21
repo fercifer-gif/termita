@@ -129,6 +129,19 @@ p{margin:0 0 14px}
 .sep{height:1px;background:rgba(251,248,242,.12);margin:26px 0}
 .cifra{font:800 clamp(42px,12.5vw,64px)/1 var(--display);letter-spacing:-.03em;color:var(--gold);margin:6px 0 4px;font-variant-numeric:tabular-nums;text-align:center}
 .sub-cifra{color:var(--mutd);font-size:15px;text-align:center}
+.peso{margin:22px auto 4px;max-width:30em;text-align:center;font:600 19px/1.45 var(--display);color:var(--cream)}
+.peso b{display:block;margin-top:8px;color:var(--gold);font-size:21px}
+.peso span{display:block;margin-top:6px;font:500 13px var(--sans,inherit);letter-spacing:.18em;text-transform:uppercase;color:var(--mutd)}
+.como{margin:18px 0 4px;background:var(--dark2);border-radius:18px;padding:14px 18px;font-size:14.5px;color:#DCD6CB}
+.como summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}
+.como summary::-webkit-details-marker{display:none}
+.como summary::after{content:' +'}
+.como[open] summary::after{content:' −'}
+.como ol{margin:12px 0 2px;padding-left:20px}
+.como li{margin:8px 0;line-height:1.45}
+.como b{color:var(--cream)}
+.sentido{margin-top:16px;text-align:center}
+.sentido .chips{justify-content:center;margin-top:8px}
 .termi{width:min(240px,62vw);margin:6px auto -8px;display:block;animation:pop .8s cubic-bezier(.2,1.4,.3,1) both .2s}
 @keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
 .ficha{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 20px;margin-top:14px}
@@ -297,16 +310,94 @@ function filasUsadas(S){
   return m.length > MAX_FILAS ? (S.elegidas||[]) : m;
 }
 const horasFila = f => (f.frec||0)*((f.sit||0)+(f.vue||0));
-function calcularGasto(S){
-  // set: 'uno' si es un no a uno mismo (ids que empiezan con h), 'otro' si es a una persona o a un compromiso
-  const F = filasUsadas(S).map(id=>({id, set: id[0]==='h' ? 'uno' : 'otro', ...(S.filas[id]||{})})).filter(f=>f.frec);
-  const horasAno = F.reduce((a,f)=>a+horasFila(f),0);
-  const Hw = horasAno/52;
-  const C = horasAno*S.V;
-  const D = F.reduce((a,f)=>a+f.frec*(f.plata||0),0);
-  const T = Math.round((C+D)/1000)*1000;
+
+// ---------- GASTO TERMITA v4 ----------
+// 1. Inferencia: lo que la persona vio en UN mes es una muestra. Con k veces en el mes, el ritmo mensual
+//    tiene distribución Gamma(k + 1/2, 1) (prior de Jeffreys para un proceso de Poisson). El año son 12 meses
+//    de ese ritmo: las veces del año siguen una Poisson(12·λ). Además, cada opción es un rango
+//    ("1 o 2 veces por semana", "media hora"): se sortea dentro del rango.
+// 2. Tiempo que se pisa: el tiempo libre de una semana es limitado. Si las horas perdidas caen al azar dentro
+//    de un presupuesto de B horas, la parte cubierta al menos una vez es B·(1 − e^(−W/B)) (cobertura de Poisson).
+//    Así, el teléfono y acostarse tarde no se cuentan dos veces, y nunca se pierde más tiempo del que hay.
+// 3. Valor: el trabajo que se regala vale la hora completa; el tiempo libre vale la mitad
+//    (criterio del Departamento de Transporte de EE. UU., 2016). La hora sale del ingreso mensual / 180.
+// 4. Tope: nunca se pierde más de lo que se gana en un año. El total X se frena suave hacia el ingreso anual I: I·(1 − e^(−X/I)).
+// 5. Se simulan 4.000 años posibles y se muestra el percentil 20: en 8 de cada 10 simulaciones, el costo es mayor.
+const B_LIBRE = 35;       // horas libres a la semana de una persona que trabaja (ENUT: unas 6 h al día en ocio y vida social, menos en ocupados)
+const B_TRABAJO = 10;     // tope de trabajo extra sin pago a la semana
+const PESO_LIBRE = 0.5;   // valor del tiempo libre como parte de la hora de trabajo
+const SIM = 4000, PCT = 0.2;
+const DE_TRABAJO = ['p3','p4','c1','c4','h2'];          // situaciones en que lo que se pierde son horas de trabajo
+const SATURA = (W, B) => B*(1-Math.exp(-W/B));
+const INGRESO_ANUAL = V => V*180*12;
+const TOPE = (X, V) => V ? SATURA(X, INGRESO_ANUAL(V)) : X;
+
+// Rango de una respuesta (si es un valor antiguo sin tabla, ±20 %)
+const rango = (tabla, v) => tabla[v] || [v*0.8, v*1.2];
+
+// Valor esperado, rápido: para la casa y los números de cada pantalla
+function calcularGasto(S, conSimulacion){
+  const F = filasUsadas(S).map(id=>({id, set: id[0]==='h' ? 'uno' : 'otro', trabajo: DE_TRABAJO.includes(id), ...(S.filas[id]||{})})).filter(f=>f.frec);
+  let Wl = 0, Wt = 0, D = 0;
+  F.forEach(f=>{ const d = f.sit||0, r = f.vue||0;
+    if(f.trabajo){ Wt += f.frec*d; Wl += f.frec*r; } else Wl += f.frec*(d+r);
+    D += f.frec*(f.plata||0); });
+  const horasBrutas = Wl + Wt;
+  const hl = SATURA(Wl/52, B_LIBRE)*52, ht = SATURA(Wt/52, B_TRABAJO)*52;
+  const horasAno = hl + ht, Hw = horasAno/52;
+  const C = (S.V||0)*(ht + PESO_LIBRE*hl);
+  let T = Math.round(TOPE(C+D, S.V)/1000)*1000;
   const nivel = [...NIVELES].reverse().find(n=>Hw>=n.min);
-  return {F, horasAno, Hw, C, D, T, nivel};
+  const g = {F, horasAno, horasBrutas, horasLibres: hl, horasTrabajo: ht, Hw, C, D, T, nivel};
+  if(!conSimulacion || !F.length) return g;
+  const sim = simularGasto(S, F);
+  return {...g, ...sim, T: sim.T20, esperado: T};
+}
+
+// --- números al azar con semilla (el mismo resultado si las respuestas son las mismas) ---
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const semilla = txt => { let h = 2166136261; for(let i=0;i<txt.length;i++){ h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); } return h>>>0; };
+const normal = r => Math.sqrt(-2*Math.log(r()||1e-12))*Math.cos(2*Math.PI*r());
+function gamma(r, a){                       // Marsaglia y Tsang
+  if(a < 1) return gamma(r, a+1)*Math.pow(r()||1e-12, 1/a);
+  const d = a-1/3, c = 1/Math.sqrt(9*d);
+  for(;;){ let x, v; do{ x = normal(r); v = 1+c*x; }while(v<=0); v = v*v*v; const u = r();
+    if(u < 1-0.0331*x*x*x*x || Math.log(u) < 0.5*x*x + d*(1-v+Math.log(v))) return d*v; }
+}
+function poisson(r, l){
+  if(l < 30){ const L = Math.exp(-l); let k = 0, p = 1; do{ k++; p *= r(); }while(p > L); return k-1; }
+  return Math.max(0, Math.round(l + Math.sqrt(l)*normal(r)));
+}
+const entre = (r, [a,b]) => a + (b-a)*r();
+const cuantil = (xs, q) => xs[Math.min(xs.length-1, Math.max(0, Math.floor(q*(xs.length-1))))];
+const _cacheSim = {};
+
+function simularGasto(S, F){
+  const clave = JSON.stringify([Math.round(S.V||0), F.map(f=>[f.id,f.frec,f.sit||0,f.vue||0,f.plata||0])]);
+  if(_cacheSim[clave]) return _cacheSim[clave];
+  const r = mulberry32(semilla(clave));
+  const tot = new Float64Array(SIM), hor = new Float64Array(SIM), din = new Float64Array(SIM);
+  for(let n=0; n<SIM; n++){
+    let Wl = 0, Wt = 0, D = 0;
+    for(const f of F){
+      let veces;
+      const rf = RANGO_FREC[f.frec];
+      if(rf){ const k = entre(r, rf); veces = poisson(r, 12*gamma(r, k+0.5)); }      // inferencia desde un mes
+      else veces = poisson(r, f.frec===3 ? entre(r,[1,5]) : f.frec);                    // algo ocasional
+      if(!veces) continue;
+      const d = entre(r, rango(RANGO_H, f.sit||0)), q = entre(r, rango(RANGO_H, f.vue||0)), m = entre(r, rango(RANGO_P, f.plata||0));
+      if(f.trabajo){ Wt += veces*d; Wl += veces*q; } else Wl += veces*(d+q);
+      D += veces*m;
+    }
+    const hl = SATURA(Wl/52, B_LIBRE)*52, ht = SATURA(Wt/52, B_TRABAJO)*52;
+    tot[n] = TOPE((S.V||0)*(ht + PESO_LIBRE*hl) + D, S.V); hor[n] = hl+ht; din[n] = D;
+  }
+  const ord = a => Array.from(a).sort((x,y)=>x-y);
+  const t = ord(tot), h = ord(hor), d = ord(din);
+  const baja = x => Math.floor(x/10000)*10000;                   // hacia abajo, a la decena de mil
+  const res = {T20: baja(cuantil(t,PCT)), T50: baja(cuantil(t,0.5)), T80: baja(cuantil(t,0.8)),
+               H20: cuantil(h,PCT), H50: cuantil(h,0.5), D20: cuantil(d,PCT), D50: cuantil(d,0.5)};
+  _cacheSim[clave] = res; return res;
 }
 
 // Señal de los datos: un ítem extra para la termita con la señal más fuerte (si llega a 0,5)
@@ -336,15 +427,19 @@ function señalDatos(S){
   return {id: s[rk[0]]>=0.5 ? rk[0] : null, sec: s[rk[1]]>=0.5 ? rk[1] : null, s, v};
 }
 
+// Las respuestas sobre los no a uno mismo se guardan como 'sub_uno', 'bell_uno', etc.: cuentan para su termita
+const baseTermita = clave => String(clave).split('_')[0];
 // S.arq = {q1..q8: 'sub'|'bell'|'muebles'|'formosa'|'gigante'|'no'}
 function resultadoTermita(S){
   const suma={}, enPreguntas={}, enFrases={};
   TERMITAS_ID.forEach(p=>{suma[p]=0; enPreguntas[p]=0; enFrases[p]=0;});
-  let maxPos = 0, noCount = 0;
+  let maxPos = 0, noCount = 0, aMi = 0;
   const dar = (id, sec, w=1) => { maxPos += 3*w; if(!id || id==='no') return; suma[id]+=2*w; if(sec) suma[sec]+=w; };
   // 1. Las ocho preguntas. "Digo que no" suma al máximo pero no da puntos a ninguna termita.
-  Object.entries(S.arq).forEach(([q,id])=>{
-    if(id==='no'){ noCount++; dar(null, null, q==='q2' ? 1.2 : 1); return; }
+  Object.entries(S.arq).forEach(([q,clave])=>{
+    if(clave==='no'){ noCount++; dar(null, null, q==='q2' ? 1.2 : 1); return; }
+    const id = baseTermita(clave);
+    if(clave.endsWith('_uno')) aMi++;
     enPreguntas[id]++;
     dar(id, SEC_ROT((+q.slice(1)-1)%4+1)[id], q==='q2' ? 1.2 : 1);   // q2 es la que mejor distingue: pesa un poco más
   });
@@ -361,7 +456,7 @@ function resultadoTermita(S){
   if(total && pct[uno]-pct[dos] < 1){
     empate = true;
     const empatados = orden.filter(p=>pct[uno]-pct[p] < 1);
-    const elegido = S.arq.q2;                               // desempate: qué pasa con lo que te tragaste
+    const elegido = baseTermita(S.arq.q2||'');                               // desempate: qué pasa con lo que te tragaste
     uno = empatados.includes(elegido) ? elegido
         : empatados.sort((a,b)=>enPreguntas[b]-enPreguntas[a] || ORDEN_FIJO.indexOf(a)-ORDEN_FIJO.indexOf(b))[0];
     dos = orden.find(p=>p!==uno);
@@ -375,9 +470,9 @@ function resultadoTermita(S){
   const claves = Object.keys(cuenta).sort((a,b)=> cuenta[b]-cuenta[a] || (b.endsWith(':'+uno))-(a.endsWith(':'+uno)));
   const frase = claves[0] || (uno ? 'otro:'+uno : null);
   return {principal:uno, secundario: uno && pct[uno]-pct[dos] < 15 && pct[dos] > 0 ? dos : null, mezcla:pct, empate, sana, noCount,
-          frase, vecesFrase: cuenta[frase]||0, nFrases: F.filter(f=>f.frase).length, enPreguntas, enFrases, datos:d};
+          frase, aMi, vecesFrase: cuenta[frase]||0, nFrases: F.filter(f=>f.frase).length, enPreguntas, enFrases, datos:d};
 }
-if(typeof module!=='undefined') module.exports = {calcularGasto, señalDatos, resultadoTermita, TERMITAS_ID, NIVELES, MAX_FILAS};
+if(typeof module!=='undefined') module.exports = {calcularGasto, simularGasto, baseTermita, señalDatos, resultadoTermita, TERMITAS_ID, NIVELES, MAX_FILAS};
 
 
 // ---------- CONTENIDO v3.1 · textos reescritos para que cada pantalla se entienda sola ----------
@@ -391,7 +486,7 @@ const TIPOS = {
     sub:'Marca todos los que te pasaron, aunque hayan sido chicos.'},
   uno:{nombre:'Cuando te dices que sí a ti', ic:'🌙',
     titulo:'¿Cuáles de estas cosas hiciste en el último mes, aunque habías decidido no hacerlas?',
-    sub:'Son cosas que nadie te pidió y que después lamentaste. Marca todas las que te pasaron.'}
+    sub:'Son los no que no te estás diciendo a ti. Nadie te los pidió y después los lamentaste. Marca todas las que te pasaron.'}
 };
 // plata: se pregunta si hubo dinero; gratis y callar: señales para el algoritmo
 const SITUACIONES = [
@@ -406,21 +501,33 @@ const SITUACIONES = [
   {id:'c3', tipo:'compromiso', t:'Quedaste a cargo de un grupo o de una responsabilidad', ej:'Un comité, una directiva, el chat de apoderados.', frase:'¿Qué te dijiste por dentro para aceptarlo?'},
   {id:'c4', tipo:'compromiso', t:'Aceptaste un plazo sabiendo que no ibas a llegar', ej:'Una entrega, un “para mañana”, una fecha que no pusiste tú.', frase:'¿Qué te dijiste por dentro para aceptarlo?'},
   {id:'c5', tipo:'compromiso', t:'Seguiste con algo que ya no quieres hacer', ej:'Unas clases, una reunión semanal o un rol que nadie más quiere tomar.', plata:true, frase:'¿Qué te dices por dentro para seguir?'},
-  {id:'h1', tipo:'uno', momento:'te dan ganas de seguir mirando el teléfono', t:'Te quedaste en el teléfono más de lo que querías', ej:'Videos, redes, “veo una cosa y lo dejo”.', frase:'¿Qué te dijiste por dentro para seguir?'},
-  {id:'h2', tipo:'uno', momento:'te dan ganas de seguir trabajando un poco más', t:'Seguiste trabajando cuando ya habías decidido parar', ej:'Un correo más, “termino esto y cierro”.', frase:'¿Qué te dijiste por dentro para seguir?'},
-  {id:'h3', tipo:'uno', momento:'te dan ganas de dejarlo para después', t:'Dejaste para después algo importante para ti', ej:'Un trámite, una conversación pendiente, un proyecto propio.', frase:'¿Qué te dijiste por dentro para dejarlo para después?'},
-  {id:'h4', tipo:'uno', momento:'te dan ganas de no acostarte todavía', t:'Te acostaste más tarde de lo que querías', ej:'“Un capítulo más”, “me acuesto en cinco minutos”.', frase:'¿Qué te dijiste por dentro para no acostarte?'},
-  {id:'h5', tipo:'uno', momento:'te dan ganas de dejarlo para el lunes', t:'Volviste a decir “parto el lunes”', ej:'Con el ejercicio, con ordenar algo o con un cambio que querías hacer.', frase:'¿Qué te dijiste por dentro esa vez?'},
-  {id:'h6', tipo:'uno', momento:'te dan ganas de revisar cosas del trabajo', t:'Revisaste cosas del trabajo en tu tiempo libre', ej:'El correo o el chat del equipo, aunque nadie te había escrito.', frase:'¿Qué te dijiste por dentro para revisarlo?'}
+  {id:'h1', tipo:'uno', momento:'te dan ganas de seguir en el teléfono o ver un capítulo más', t:'Te quedaste en el teléfono o viendo series más de lo que querías', ej:'Y por eso te acostaste más tarde de lo que habías decidido. Videos, redes, “un capítulo más”.', frase:'¿Qué te dijiste por dentro para seguir?',
+    durQ:'¿Cuánto tiempo de más se te va cada vez?', durTip:'Solo lo que pasó de la hora que te habías puesto: el rato de más en el teléfono o el sueño que perdiste.'},
+  {id:'h2', tipo:'uno', momento:'te dan ganas de seguir trabajando o revisar el correo', t:'Seguiste trabajando o revisaste cosas del trabajo en tu tiempo libre', ej:'“Termino esto y cierro”, el correo de noche o el chat del equipo el fin de semana, aunque nadie te había escrito.', frase:'¿Qué te dijiste por dentro para seguir?',
+    durQ:'¿Cuánto tiempo de trabajo de más se te va cada vez?', durTip:'Solo el tiempo que trabajaste o revisaste cosas cuando ya habías decidido parar.'},
+  {id:'h3', tipo:'uno', momento:'te dan ganas de dejarlo para después', t:'Volviste a postergar algo que te habías prometido', ej:'Hacer ejercicio, comer mejor, estudiar, dormir temprano, un trámite o un proyecto tuyo: “parto el lunes”.', frase:'¿Qué te dijiste por dentro esa vez?',
+    sinDur:true, vueQ:'Cada vez que lo postergas, ¿cuánto rato te quedas pensando o culpándote por eso?'},
+  {id:'h4', tipo:'uno', momento:'te dan ganas de una más', t:'Tomaste, fumaste o picoteaste más de lo que habías decidido', ej:'Una copa más, el cigarro o el vape, o comer sin hambre para pasar el rato: “una más no es para tanto”.', frase:'¿Qué te dijiste por dentro para seguir?', plata:true,
+    durQ:'¿Cuánto tiempo te quita después?', durTip:'El cansancio, la resaca o el bajón del día siguiente. Si no te quita nada, marca “Casi nada”.', durCero:true,
+    plataQ:'¿Cuánta plata se te va cada vez?', plataTip:'Más o menos, en el trago, los cigarros o lo que compraste.'},
+  {id:'h5', tipo:'uno', momento:'te dan ganas de comprarlo', t:'Gastaste plata en algo que habías decidido no comprar', ej:'Compras por internet, delivery, ropa, apuestas, o algo “porque estaba en oferta”.', frase:'¿Qué te dijiste por dentro para comprarlo?', plata:true,
+    sinDur:true, plataQ:'¿Cuánto gastas cada vez, más o menos?', plataTip:'Solo lo que gastaste en eso que habías decidido no comprar.'},
+  {id:'h6', tipo:'uno', momento:'te dan ganas de escribirle o de volver', t:'Volviste a alguien o a algo que te hace mal', ej:'Le escribiste a tu ex, revisaste sus redes, o dejaste que alguien te hablara mal otra vez.', frase:'¿Qué te dijiste por dentro esa vez?',
+    durQ:'¿Cuánto tiempo se te va en eso cada vez?', durTip:'La conversación, mirar sus redes o la discusión.'}
 ];
 const SIT_POR_ID = Object.fromEntries(SITUACIONES.map(s=>[s.id,s]));
 const QUIEN = [['cerca','Mi pareja o mi familia'],['trabajo','Alguien del trabajo'],['amigos','Un amigo o amiga'],['clientes','Un cliente'],['otro','Otra persona']];
 const QUIEN_TU = {cerca:'tu pareja o tu familia', trabajo:'alguien del trabajo', amigos:'un amigo o amiga', clientes:'un cliente', otro:'otra persona'};
-const FREC = [['Casi todos los días',260],['Varias veces por semana',156],['Una vez por semana',52],['Un par de veces al mes',24],['Una vez al mes',12],['Fue una sola vez',1]];
-const SIT = [['15 minutos o menos',.25],['Media hora',.5],['1 hora',1],['2 a 3 horas',2.5],['Medio día',5]];
-const VUE = [['Casi nada',.1],['Unos 15 minutos',.25],['Media hora',.5],['Una hora',1],['Varias horas',3]];
-const PLATA = [['No',0],['Menos de $10.000',5000],['$10.000 a $30.000',20000],['$30.000 a $80.000',50000],['Más de $80.000',100000]];
-const COBRO = [8000,15000,25000,40000,60000];
+// Cada opción guarda un valor central; el cálculo usa el rango completo de la opción.
+// FREC: veces al año. Su rango está en veces por MES (lo que la persona vio en el último mes).
+const FREC = [['Todos o casi todos los días',312],['3 o 4 veces por semana',180],['1 o 2 veces por semana',78],['2 o 3 veces en el mes',30],['Una vez en el mes',12],['No pasa todos los meses',3]];
+const RANGO_FREC = {312:[22,30], 180:[13,17], 78:[4,9], 30:[2,3], 12:[1,1]};   // 3 = algo ocasional: entre 1 y 5 veces al año
+const SIT = [['15 minutos o menos',.15],['Media hora',.5],['1 hora',1],['2 a 3 horas',2.5],['Medio día',5]];
+const SIT_CERO = [['Casi nada',0], ...SIT];
+const VUE = [['Casi nada',.05],['Unos 15 minutos',.25],['Media hora',.5],['Una hora',1],['Varias horas',3]];
+const PLATA = [['No',0],['Menos de $10.000',6000],['$10.000 a $30.000',20000],['$30.000 a $80.000',55000],['Más de $80.000',115000]];
+const RANGO_H = {0:[0,.05], .05:[0,.1], .15:[.05,.25], .25:[.15,.35], .5:[.35,.7], 1:[.75,1.5], 2.5:[2,3], 3:[2,4], 5:[4,6]};
+const RANGO_P = {0:[0,0], 6000:[2000,10000], 20000:[10000,30000], 55000:[30000,80000], 115000:[80000,150000]};
 const MENSUAL = [500000,800000,1200000,1800000,2500000,3500000];
 const RUTAS = [
   ['indep','Trabajo de forma independiente','Cobro por hora, por sesión o por proyecto','🧾'],
@@ -451,6 +558,7 @@ const DEMORA = [['instante','Al instante','Digo que sí sin alcanzar a pensarlo'
 const DEMORA_UNO = [['instante','Al instante','Ni me doy cuenta de que lo decidí'],['segundos','Unos segundos','Dudo un momento y lo hago igual'],['rato','Un rato','Me resisto un poco, pero termino cediendo'],['dias','Varios días','Lo voy postergando hasta que cedo']];
 
 // Ocho preguntas para saber qué termita es. Cada una tiene una respuesta por termita y una para quien sí dice que no.
+// Cinco preguntas tienen además una respuesta sobre los no a uno mismo (clave termita_uno): una por termita, para que ninguna gane por tener más opciones.
 // q2 es la de desempate.
 const PREGUNTAS = [
   {id:'q1', t:'Alguien te pide un favor que no tienes ganas de hacer. ¿Qué es lo más probable que hagas?', o:{
@@ -466,6 +574,7 @@ const PREGUNTAS = [
     muebles:'Lo dejo pasar, pero vuelve a pasar con las mismas personas.',
     formosa:'No alcanzo a pensarlo: ya estoy en lo siguiente.',
     gigante:'Lo termino pagando con plata o con trabajo que no cobro.',
+    bell_uno:'Lo tapo con algo: comida, un trago, compras o el teléfono.',
     no:'Casi nunca me trago cosas: lo digo en el momento.'}},
   {id:'q3', t:'Cuando dices que sí muchas veces sin querer, ¿dónde se te nota más el cansancio?', o:{
     sub:'En la cabeza y en el sueño: me cuesta desconectarme.',
@@ -473,6 +582,7 @@ const PREGUNTAS = [
     muebles:'En la casa: se repiten las mismas discusiones.',
     formosa:'En el cuerpo: el día no me alcanza para todo.',
     gigante:'En la plata: trabajo mucho y me queda poco.',
+    gigante_uno:'En los excesos: “una más no es para tanto”, y termino comiendo, tomando o gastando de más.',
     no:'No noto un cansancio especial.'}},
   {id:'q4', t:'¿A quién te cuesta más decirle que no?', o:{
     sub:'A alguien que podría pensar mal de mí.',
@@ -480,6 +590,7 @@ const PREGUNTAS = [
     muebles:'A mi pareja o a mi familia.',
     formosa:'A cualquiera que me pida algo, la verdad.',
     gigante:'A un cliente, o a quien me pide un descuento.',
+    formosa_uno:'A mí: me prometo algo y al rato ya estoy haciendo lo contrario.',
     no:'A nadie en particular: si no puedo, lo digo.'}},
   {id:'q5', t:'Cuando alguien te dice que no a ti, ¿qué es lo primero que sientes?', o:{
     sub:'Me quedo pensando si hice algo mal.',
@@ -494,6 +605,7 @@ const PREGUNTAS = [
     muebles:'Favores a mi familia o a mi pareja que no quería hacer.',
     formosa:'Una lista larga de cosas que hice por otros.',
     gigante:'Trabajo que hice y no cobré, o plata que puse yo.',
+    sub_uno:'Cosas que me prometí y volví a postergar: el ejercicio, comer mejor, estudiar, dormir temprano.',
     no:'Una semana normal, con cosas que elegí hacer.'}},
   {id:'q7', t:'Te prometiste acostarte temprano. Son las once y media de la noche. ¿Qué estás haciendo?', o:{
     sub:'Estoy en la cama, pero repasando el día en la cabeza.',
@@ -508,6 +620,7 @@ const PREGUNTAS = [
     muebles:'Mis relaciones: estar con los míos sin sentir que les debo algo.',
     formosa:'Mi tiempo: tener una tarde que sea solo mía.',
     gigante:'Mi plata: cobrar lo que corresponde, sin sentir culpa.',
+    muebles_uno:'Mi amor propio: dejar de volver a personas que me hacen mal.',
     no:'No siento que pierda algo importante.'}}
 ];
 const NIVEL_TXT = {chica:'Colonia chica', activa:'Colonia activa', comprometida:'Estructura comprometida', tomada:'Casa tomada'};
@@ -922,11 +1035,10 @@ const VISTAS = {
     <p class="chico">Para calcular cuánto te cuestan en plata las horas que pierdes, necesitamos saber cuánto vale una hora de tu tiempo. Este dato no sale de tu celular.</p>
     <div class="ops">${RUTAS.map(([k,t,s,i])=>`<button class="op ${S.ruta===k?'sel':''}" onclick="S.ruta='${k}';siguiente()"><span class="ic">${i}</span><span>${t}<small>${s}</small></span></button>`).join('')}</div>`,
   hora2: ()=>{
-    const porHora = S.ruta==='indep';
-    const q = {indep:'¿Cuánto cobras por una hora de trabajo?', sueldo:'¿Cuál es tu sueldo líquido al mes?', productos:'¿Cuánto te queda al mes, después de pagar los costos?', empresa:'¿Cuánto retiras al mes de tu empresa, sumando sueldo y utilidades?', nada:'¿Cuánto ganabas al mes, o cuánto te pagarían por lo que sabes hacer?'}[S.ruta];
-    const vals = porHora ? COBRO : MENSUAL;
+    const q = {indep:'¿Cuánto te queda al mes, en promedio, por tu trabajo?', sueldo:'¿Cuál es tu sueldo líquido al mes?', productos:'¿Cuánto te queda al mes, después de pagar los costos?', empresa:'¿Cuánto retiras al mes de tu empresa, sumando sueldo y utilidades?', nada:'¿Cuánto ganabas al mes, o cuánto te pagarían por lo que sabes hacer?'}[S.ruta];
+    const vals = MENSUAL;
     return `<div class="eyebrow">Primero, lo que vale tu tiempo</div><h2>${q}</h2>
-      <p class="chico">${porHora ? 'Pon lo que cobras de verdad, no lo que te gustaría cobrar.' : `Dividimos ese monto en ${CONFIG.divisorMensual}, que son las horas de trabajo de un mes con la jornada de 42 horas. Así sale lo que vale tu hora.`}</p>
+      <p class="chico">${S.ruta==='indep' ? 'Piensa en un mes normal: lo que cobras menos tus costos. Usa lo que de verdad te queda, no lo que te gustaría ganar. ' : ''}Dividimos ese monto en ${CONFIG.divisorMensual}, que son las horas de trabajo de un mes con la jornada de 42 horas. Así sale lo que vale tu hora, y tu gasto termita nunca puede pasar de lo que ganas en un año.</p>
       <div class="chips">${vals.map((v,i)=>`<button class="chip" onclick="ponHora(${v})">${fmt(v)}${i===vals.length-1?' o más':''}</button>`).join('')}</div>
       <div class="otro"><input id="otroMonto" inputmode="numeric" placeholder="Otro monto" aria-label="Escribir otro monto"><button class="btn oro" onclick="ponHora(+document.getElementById('otroMonto').value.replace(/\\D/g,''))">Listo</button></div>`;
   },
@@ -939,7 +1051,7 @@ const VISTAS = {
       <h3>${T.titulo}</h3><div class="ej">${T.sub}</div>
       <div class="checks">${items.map(s=>`<button class="check ${S.marcas[s.id]?'sel':''}" onclick="marcaSit('${s.id}')" aria-pressed="${!!S.marcas[s.id]}"><span class="caja"></span><span><b>${s.t}</b><small>${s.ej}</small></span></button>`).join('')}</div>
       <p class="pista">¿No te acuerdas de ninguna? Revisa tu calendario y tus conversaciones de WhatsApp del último mes.</p>
-      ${tipo==='uno'?`<p class="aviso">Si lo que te pasa tiene que ver con alcohol, drogas, apuestas o con la forma en que comes, este test no es la herramienta adecuada. En ese caso, lo mejor es conversarlo con un profesional.</p>`:''}
+      ${tipo==='uno'?`<p class="aviso">Si sientes que el alcohol, las drogas, las apuestas o la comida se te escaparon de las manos, eso es más que un sí: lo que corresponde es conversarlo con un profesional. En Chile, el Fono Drogas y Alcohol de SENDA, <b>1412</b>, es gratuito, confidencial y atiende las 24 horas.</p>`:''}
       <button class="btn oro" onclick="siguiente()">${algun?'Seguir':'No me pasó ninguna'}</button>
     </div></div>`;
   },
@@ -963,18 +1075,19 @@ const VISTAS = {
     const ids = filasIds(), i = ids.indexOf(id), uno = s.tipo==='uno';
     let h = `<div class="escena">${ilusTipo(s.tipo)}<div class="cuerpo">
       <div class="num">Situación ${i+1} de ${ids.length} · ${TIPOS[s.tipo].nombre}</div><h3>${s.t}</h3><div class="ej">${s.ej}</div>`;
-    h += paso2('¿Cada cuánto te pasa esto?', 'Piensa en un mes normal.', FREC, 'frec', id);
+    h += paso2('En el último mes, ¿cuántas veces te pasó?', 'Si el último mes fue raro, piensa en un mes normal. Si dudas entre dos opciones, elige la menor.', FREC, 'frec', id);
     let listo = false;
     if(f.frec!=null){
       if(!uno) h += paso2(s.tipo==='compromiso' ? '¿Con quién te comprometiste?' : (s.callar ? '¿A quién no se lo dijiste?' : '¿A quién le dijiste que sí?'), '', QUIEN.map(([k,t])=>[t,k]), 'quien', id);
-      if(uno || f.quien) h += paso2(
-        uno ? '¿Cuánto tiempo se te va cada vez?' : (s.gratis ? '¿Cuánto tiempo de trabajo regalas cada vez?' : '¿Cuánto tiempo te toma cada vez?'),
-        uno ? 'Solo el tiempo que dura: el rato en el teléfono, el trabajo de más, la serie.' : (s.callar ? 'Solo lo que duró el momento: la conversación, la reunión, la comida.' : 'Solo lo que dura la situación misma: el favor, el evento, el mensaje.'),
-        SIT, 'sit', id);
-      if(f.sit!=null) h += paso2('¿Cuánto tiempo pasas pensando en eso, antes y después?', 'Por ejemplo, el rato en que le das vueltas a cómo decir que no, o lo que te quedas pensando después en la ducha o en la cama. Si dudas entre dos opciones, elige la menor.', VUE, 'vue', id);
+      const listoQuien = uno || f.quien;
+      if(listoQuien && !s.sinDur) h += paso2(
+        s.durQ || (s.gratis ? '¿Cuánto tiempo de trabajo regalas cada vez?' : '¿Cuánto tiempo te toma cada vez?'),
+        s.durTip || (s.callar ? 'Solo lo que duró el momento: la conversación, la reunión, la comida.' : 'Solo lo que dura la situación misma: el favor, el evento, el mensaje.'),
+        s.durCero ? SIT_CERO : SIT, 'sit', id);
+      if(listoQuien && (s.sinDur || f.sit!=null)) h += paso2(s.vueQ || '¿Cuánto tiempo pasas pensando en eso, antes y después?', s.vueQ ? 'Si dudas entre dos opciones, elige la menor.' : 'Por ejemplo, el rato en que le das vueltas a cómo decir que no, o lo que te quedas pensando después en la ducha o en la cama. Si dudas entre dos opciones, elige la menor.', VUE, 'vue', id);
       if(f.vue!=null && s.plata) h += paso2(
-        s.gratis ? '¿Además del tiempo, pierdes plata?' : '¿Te cuesta plata cada vez?',
-        s.gratis ? 'Por ejemplo, el descuento que hiciste o algo que pagaste tú. Tu tiempo ya lo contamos arriba.' : 'Por ejemplo, un regalo, una cuota o la bencina. Solo la plata, porque el tiempo ya lo contamos arriba.',
+        s.plataQ || (s.gratis ? '¿Además del tiempo, pierdes plata?' : '¿Te cuesta plata cada vez?'),
+        s.plataTip || (s.gratis ? 'Por ejemplo, el descuento que hiciste o algo que pagaste tú. Tu tiempo ya lo contamos arriba.' : 'Por ejemplo, un regalo, una cuota o la bencina. Solo la plata, porque el tiempo ya lo contamos arriba.'),
         PLATA, 'plata', id);
       listo = f.vue!=null && (!s.plata || f.plata!=null);
     }
@@ -1034,15 +1147,17 @@ const VISTAS = {
   pregunta: id=>{
     const q = PREGUNTAS.find(p=>p.id===id), n = PREGUNTAS.indexOf(q)+1;
     return `<div class="eyebrow">Parte 2 · Pregunta ${n} de 8</div><h2 style="font-size:clamp(25px,6.6vw,33px)">${q.t}</h2>
-      <div class="ops">${mezclar([...TERMITAS_ID,'no'],id).map(t=>`<button class="op ${S.arq[id]===t?'sel':''}" onclick="S.arq['${id}']='${t}';siguiente()"><span>${q.o[t]}</span></button>`).join('')}</div>`;
+      <div class="ops">${mezclar(Object.keys(q.o),id).map(t=>`<button class="op ${S.arq[id]===t?'sel':''}" onclick="S.arq['${id}']='${t}';siguiente()"><span>${q.o[t]}</span></button>`).join('')}</div>`;
   },
   calcula: ()=>{
-    const g = calcularGasto(S);
+    const g = calcularGasto(S, true);
     const filas = g.F.length ? [
       ['Situaciones que respondiste', g.F.length],
-      ['Horas que te quitan en un año, contando el tiempo que pasas pensando en ellas', fmtHa(g.horasAno)+' h'],
-      ['× lo que vale tu hora ('+fmt(S.V)+')', fmt(g.C)],
-      ['+ la plata que gastaste en ellas', fmt(g.D)],
+      ['Horas al año que salen de tus respuestas', fmtHa(g.horasBrutas)+' h'],
+      ['Sin contar dos veces el tiempo que se pisa (tu semana tiene un límite)', fmtHa(g.horasAno)+' h'],
+      ['× lo que vale tu hora ('+fmt(S.V)+'). El tiempo libre cuenta a la mitad', fmt(g.C)],
+      ['+ la plata que se fue en eso', fmt(g.D)],
+      ['Simulamos 4.000 años posibles con tus respuestas. Te mostramos uno de los más bajos', 'al menos '+fmt(g.T)],
     ] : [['Situaciones que respondiste','0']];
     const nResp = Object.keys(S.arq).length + g.F.filter(f=>f.frase).length;
     return `<div class="aha"><div class="eyebrow">Tu cálculo</div><h2>Así se calcula tu gasto termita.</h2>
@@ -1050,7 +1165,7 @@ const VISTAS = {
       <div class="fila-c" style="padding-top:12px;margin-top:8px;border-top:1px solid rgba(251,248,242,.15);opacity:0;transition:opacity .4s ${filas.length*0.55}s;color:var(--mutd)">Cada situación se multiplica por las veces que te pasa en un año. Ahora estamos buscando tu termita en tus ${nResp} respuestas…</div></div></div>`;
   },
   resultado: ()=>{
-    const g = calcularGasto(S), r = resultadoTermita(S);
+    const g = calcularGasto(S, true), r = resultadoTermita(S);
     S.res = {g, r};
     return r.sana ? vistaSana(g, r) : vistaTermita(g, r);
   }
@@ -1146,10 +1261,12 @@ function vistaTermita(g, r){
       <div class="chico">${fraseNota}</div>
     </div>
     <div class="sep"></div>
-    ${hay ? `<div class="eyebrow" style="text-align:center">Si nada cambia, este año tu gasto termita será de</div>
+    ${hay ? `<div class="eyebrow" style="text-align:center">Si nada cambia, este año tu gasto termita será de al menos</div>
       <div class="cifra" id="cifra">$0</div>
-      <div class="sub-cifra">Son ${fmtHa(g.horasAno)} horas al año, unas ${Math.round(g.horasAno/8.4)} jornadas completas de trabajo.</div>
-      <div class="sub-cifra" style="font-size:13px;margin-top:6px">Solo contamos lo que marcaste, y cuando dudaste elegiste la opción más baja. Por eso es un número conservador.</div>` :
+      <div class="sub-cifra">${detalleCifra(g)}</div>
+      <div class="peso">¿Ahora sí se siente el peso de ese número? ¿De esa termita?<b>Para eso estoy yo, para ayudarte.</b><span>Fer</span></div>
+      ${explicaNumero(g)}
+      ${sentidoHTML()}` :
       `<div class="eyebrow" style="text-align:center">Tu número</div><div class="sub-cifra">No marcaste situaciones, así que no podemos calcular cuánto te cuesta. Tu termita sale de las ocho preguntas. Si quieres tu número, haz el test de nuevo con tu calendario y tu WhatsApp abiertos.</div>`}
     <img class="termi" alt="${T.nombre}" src="${svgURL(termitaSVG(r.principal))}">
     <div class="ficha">
@@ -1186,8 +1303,8 @@ function vistaTermita(g, r){
       <div class="bloq"><span>🔒</span>Cuál es el primer no que te conviene practicar si tu termita es ${T.rasgo}</div>
       <div class="bloq"><span>🔒</span>Qué responder cuando te insistan, o cuando seas tú quien insiste</div>
       <div class="bloq"><span>🔒</span>Fer lee tu resultado y te responde personalmente</div>
-      <a class="btn oro" href="${refDM(r,g)}" onclick="enviar('dm',{t:'${r.principal}',n:'${nivelId(g)}'})">Recibirlo por mensaje</a>
-      <div class="planb">Al tocar el botón se abre un chat con Fer en Instagram. Le llega tu tipo de termita, tu nivel y tu gasto termita, nada más. Si estás en el computador, escríbele <b>${CONFIG.palabraClave}</b> a @${CONFIG.igHandle}.</div>
+      <a class="btn oro" href="${refDM(r,g)}" onclick="return irAFer(event, this)">Recibirlo por mensaje</a>
+      <div class="planb">Al tocar el botón se abre tu chat con Fer y tu primer no te llega ahí en unos segundos. Por si acaso, te dejamos copiado un mensaje con tu resultado: si el chat se abre vacío, pégalo y envíalo. Si estás en el computador, escríbele <b>${CONFIG.palabraClave}</b> a @${CONFIG.igHandle}.</div>
     </div>
     <div class="compartir">
       <div class="eyebrow">Compártelo en tus historias</div>
@@ -1197,6 +1314,27 @@ function vistaTermita(g, r){
     </div>
     <button class="btn fantasma" onclick="reiniciar()">Hacer el test de nuevo</button>
     ${disclaimerHTML(g, r)}`;
+}
+// Lo que acompaña a la cifra: horas, plata y una comparación que se pueda imaginar
+function detalleCifra(g){
+  const semanas = S.V ? Math.round(g.T/(S.V*42)) : 0;
+  const plata = g.D20 >= 10000 ? ` y ${fmt(Math.floor(g.D20/1000)*1000)} que salieron de tu bolsillo` : '';
+  return `Son al menos ${fmtHa(g.H20)} horas de tu año (unas ${fmtH(g.H20/52)} a la semana)${plata}.${semanas>=1 ? ` Es como trabajar ${semanas} ${semanas===1?'semana':'semanas'} completas sin que te paguen.` : ''}`;
+}
+function explicaNumero(g){
+  const ingreso = S.V*CONFIG.divisorMensual*12, pct = ingreso ? Math.max(1, Math.round(100*g.T/ingreso)) : 0;
+  return `<details class="como"><summary>¿De dónde sale este número?</summary><ol>
+    <li><b>Lo que te pasó en un mes, llevado a un año.</b> Un mes es una muestra chica, así que no lo multiplicamos por 12 y listo: con estadística (un proceso de Poisson) calculamos el rango probable de tu año completo.</li>
+    <li><b>El tiempo que se pisa no se cuenta dos veces.</b> Tu semana tiene unas ${B_LIBRE} horas libres. Si quedarte en el teléfono y acostarte tarde pasan a la misma hora, cuentan una sola vez. Por eso tus ${fmtHa(g.horasBrutas)} horas quedan en ${fmtHa(g.horasAno)}.</li>
+    <li><b>Tu tiempo libre vale la mitad de tu hora de trabajo.</b> Es el criterio del Departamento de Transporte de Estados Unidos para valorar el tiempo de las personas. El trabajo que regalas sí cuenta completo.</li>
+    <li><b>Te mostramos un número bajo.</b> Simulamos 4.000 años posibles con tus respuestas. En 8 de cada 10 el costo es mayor que el que ves, y en la mitad pasa de ${fmt(g.T50)}.</li>
+    ${pct ? `<li><b>Para comparar:</b> es el ${pct}% de lo que ganas en un año.</li>` : ''}
+  </ol></details>`;
+}
+function sentidoHTML(){
+  const ops = [['si','Sí, me hace sentido'],['alto','Me parece alto'],['bajo','Me parece bajo']];
+  return `<div class="sentido"><div class="chico">¿Este número te hace sentido?</div>
+    <div class="chips">${ops.map(([k,t])=>`<button class="chip ${S.sentido===k?'sel':''}" onclick="marcaSentido('${k}',this)">${t}</button>`).join('')}</div></div>`;
 }
 function vistaSana(g, r){
   const T = r.principal ? TERMITAS[r.principal] : null;
@@ -1233,8 +1371,8 @@ function vistaSana(g, r){
 
 function noSaber(){ vib(); S.enNoSaber = true; $('#stage').innerHTML = `<section class="screen">${VISTAS.nosaber()}</section>`; $('#top').style.visibility='visible'; $('#atras').style.visibility='visible'; }
 function ponHora(v){
-  if(!v || v<1000){ const i=$('#otroMonto'); if(i){ i.focus(); i.style.borderColor='#E9B44C'; } return; }
-  S.V = S.ruta==='indep' ? v : v/CONFIG.divisorMensual;
+  if(!v || v<20000){ const i=$('#otroMonto'); if(i){ i.focus(); i.style.borderColor='#E9B44C'; } return; }
+  S.V = v/CONFIG.divisorMensual;
   siguiente();
 }
 function marcaSit(id){
@@ -1262,6 +1400,23 @@ function resp(id,campo,v){
   if(despues>antes+0.5){ const m=document.createElement('div'); m.className='mas'; m.textContent='+'+fmtHa(despues-antes)+' h al año'; document.body.appendChild(m); setTimeout(()=>m.remove(),1200); }
 }
 function scrollAbajo(){ setTimeout(()=>{ const p=[...document.querySelectorAll('.paso, .escena .btn.oro')].pop(); if(p) p.scrollIntoView({behavior:'smooth',block:'center'}); }, 60); }
+// Botón a Instagram: deja copiado un mensaje por si el chat se abre vacío
+function mensajeFer(){
+  const {g, r} = S.res, T = r.principal ? TERMITAS[r.principal] : null;
+  return r.sana || !T ? 'Hola Fer, hice el test termita y me salió madera sana.'
+    : `Hola Fer, hice el test termita. Me salió ${T.nombre}${g.F.length ? ' y un gasto termita de al menos '+fmt(g.T)+' al año' : ''}. ¿Me mandas mi primer no?`;
+}
+async function irAFer(ev, a){
+  ev.preventDefault(); vib(); enviar('dm', {});
+  try{ await navigator.clipboard.writeText(mensajeFer()); }catch(e){}
+  setTimeout(()=>{ location.href = a.href; }, 120);
+  return false;
+}
+function marcaSentido(k, b){
+  vib(); S.sentido = k;
+  document.querySelectorAll('.sentido .chip').forEach(c=>c.classList.toggle('sel', c===b));
+  enviar('sentido', {sentido_numero: {si:'me hace sentido', alto:'me parece alto', bajo:'me parece bajo'}[k]});
+}
 function reiniciar(){ borraProgreso(); soloLectura = false; S = nuevoEstado(); if(location.search.includes('res=')) history.replaceState(null,'',location.pathname+(IG_URL?'?ig='+encodeURIComponent(IG_URL)+(MC_URL?'&mc='+encodeURIComponent(MC_URL):''):'')); ir(0); }
 function animaCalculo(){
   requestAnimationFrame(()=>document.querySelectorAll('.fila-c').forEach(f=>f.style.opacity=1));
@@ -1312,7 +1467,7 @@ async function tarjeta(){
     palabras.forEach(p=>{ const prueba = linea ? linea+' '+p : p; if(x.measureText(prueba).width>900){ lineas.push(linea); linea=p; } else linea=prueba; }); lineas.push(linea);
     lineas.forEach(l=>{ x.fillText(l, 540, y); y+=68; });
     if(g.F.length){ x.fillStyle='#FBF8F2'; x.font=`600 40px ${sans}`;
-      x.fillText(conPlata ? 'Me va a costar '+fmt(g.T)+' este año' : 'Se come '+fmtHa(g.horasAno)+' horas de mi año', 540, y+30); y += 60; }
+      x.fillText(conPlata ? 'Me va a costar al menos '+fmt(g.T)+' este año' : 'Se come '+fmtHa(g.horasAno)+' horas de mi año', 540, y+30); y += 60; }
   } else {
     x.fillStyle='#FBF8F2'; x.font=`600 46px ${sans}`; x.fillText('Cuando no quiero, lo digo.', 540, y+40); y += 80;
   }
