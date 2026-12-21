@@ -1179,7 +1179,20 @@ function paso2(q, tip, ops, campo, id){
 
 // ---------- RESULTADO ----------
 function nivelId(g){ return g.F.length ? g.nivel.id : 'sin'; }
-function refDM(r, g){ return `https://ig.me/m/${CONFIG.igHandle}?ref=${CONFIG.refName}--${r.sana?'sana':r.principal}_${nivelId(g)}_${Math.round((g.T||0)/1000)}k_${S.sesion||'x'}`; }
+function payloadRef(r, g){ return `${r.sana?'sana':r.principal}_${nivelId(g)}_${Math.round((g.T||0)/1000)}k_${S.sesion||'x'}`; }
+function refDM(r, g){ return S.primerNoEnviado ? `https://ig.me/m/${CONFIG.igHandle}` : `https://ig.me/m/${CONFIG.igHandle}?ref=${CONFIG.refName}--${payloadRef(r,g)}`; }
+let esperandoPrimerNo = false;
+function actualizaBotonFer(){
+  const b = document.querySelector('.cta a.btn.oro'), nota = document.querySelector('.cta .planb');
+  if(!b || !S.res) return;
+  b.href = refDM(S.res.r, S.res.g);
+  if(esperandoPrimerNo){ b.textContent = 'Preparando tu primer no…'; b.style.opacity = .6; b.style.pointerEvents = 'none'; return; }
+  b.style.opacity = 1; b.style.pointerEvents = '';
+  if(S.primerNoEnviado){
+    b.textContent = 'Ver mi primer no en Instagram';
+    if(nota) nota.innerHTML = 'Fer ya te mandó tu primer no por mensaje. Está esperándote en tu chat con ella.';
+  } else b.textContent = 'Recibirlo por mensaje';
+}
 const deRasgo = T => T.rasgo.startsWith('el ') ? 'del '+T.rasgo.slice(3) : 'de '+T.rasgo;
 function razones(r){
   const t = r.principal, T = TERMITAS[t], out = [];
@@ -1304,7 +1317,7 @@ function vistaTermita(g, r){
       <div class="bloq"><span>🔒</span>Qué responder cuando te insistan, o cuando seas tú quien insiste</div>
       <div class="bloq"><span>🔒</span>Fer lee tu resultado y te responde personalmente</div>
       <a class="btn oro" href="${refDM(r,g)}" onclick="return irAFer(event, this)">Recibirlo por mensaje</a>
-      <div class="planb">Al tocar el botón se abre tu chat con Fer y tu primer no te llega ahí en unos segundos. Por si acaso, te dejamos copiado un mensaje con tu resultado: si el chat se abre vacío, pégalo y envíalo. Si estás en el computador, escríbele <b>${CONFIG.palabraClave}</b> a @${CONFIG.igHandle}.</div>
+      <div class="planb">Al tocar el botón se abre tu chat con Fer y tu primer no te llega ahí en unos segundos. Por si acaso, te dejamos copiado un mensaje con tu resultado: si el chat se abre vacío, pégalo y envíalo. Si se abre una página web de Instagram en vez de tu chat, toca ⋮ arriba a la derecha, ábrelo en el navegador y vuelve a tocar el botón.</div>
     </div>
     <div class="compartir">
       <div class="eyebrow">Compártelo en tus historias</div>
@@ -1409,7 +1422,11 @@ function mensajeFer(){
 async function irAFer(ev, a){
   ev.preventDefault(); vib(); enviar('dm', {});
   try{ await navigator.clipboard.writeText(mensajeFer()); }catch(e){}
-  setTimeout(()=>{ location.href = a.href; }, 120);
+  let destino = a.href;
+  // Android: abrir la app de Instagram (no la página web dentro del navegador de Instagram)
+  if(!S.primerNoEnviado && /Android/i.test(navigator.userAgent))
+    destino = 'intent://' + a.href.replace(/^https:\/\//,'') + '#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
+  setTimeout(()=>{ location.href = destino; }, 120);
   return false;
 }
 function marcaSentido(k, b){
@@ -1550,7 +1567,15 @@ function enviar(evento, extra){
   const datos = {sesion:S.sesion, etapa:evento, nombre:S.nombre, telefono:S.telefono, correo:S.correo, instagram:S.instagram, mc_id:S.mc,
     origen: S.mc ? 'manychat' : 'link directo', prueba: CONFIG.prueba ? 'sí' : '',
     ...(evento!=='inicio' && S.res ? datosResultado() : {}), ...(extra||{})};
-  if(evento==='termino' && S.res) datos.link_resultado = linkResultado();
+  if(evento==='termino' && S.res){ datos.link_resultado = linkResultado(); datos.resultado_ref = payloadRef(S.res.r, S.res.g); }
+  if(evento==='termino' && S.mc){
+    esperandoPrimerNo = true; actualizaBotonFer();
+    const listo = ok => { esperandoPrimerNo = false; if(ok) S.primerNoEnviado = true; actualizaBotonFer(); };
+    const corte = setTimeout(()=>listo(false), 9000);
+    try{ fetch(CONFIG.sheetEndpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)})
+      .then(r=>r.json()).then(j=>{ clearTimeout(corte); listo(j && j.primer_no==='enviado'); }).catch(()=>{ clearTimeout(corte); listo(false); }); }catch(e){ clearTimeout(corte); listo(false); }
+    return;
+  }
   try{ fetch(CONFIG.sheetEndpoint, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)}); }catch(e){}
 }
 
